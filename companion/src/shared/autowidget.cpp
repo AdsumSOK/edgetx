@@ -20,7 +20,7 @@
  */
 
 #include "autowidget.h"
-#include "genericpanel.h"
+#include "abstractpanel.h"
 
 #include <memory>
 
@@ -218,7 +218,7 @@ void AutoWidget::setLock(bool lock)
   m_lock = lock;
 }
 
-void AutoWidget::setPanel(GenericPanel * panel)
+void AutoWidget::setPanel(AbstractPanel * panel)
 {
   m_panel = panel;
 }

@@ -21,14 +21,14 @@
 
 #pragma once
 
+#include "abstractpanel.h"
 #include "gridlayout.h"
 
-#include <QWidget>
 #include <QScrollArea>
 
 class PrefsEditDialog;
 
-class PrefsPanel : public QWidget
+class PrefsPanel : public AbstractPanel
 {
   Q_OBJECT
 
@@ -38,14 +38,10 @@ class PrefsPanel : public QWidget
     PrefsPanel(QWidget * parent);
     virtual ~PrefsPanel() {}
 
-    virtual bool save() = 0;
-    virtual void update() = 0;
-
-  signals:
-    void modified();
+    virtual bool save() override {};
+    virtual void update() override {};
 
   protected:
-    bool lock;
     GridLayout *grid;
 };
 

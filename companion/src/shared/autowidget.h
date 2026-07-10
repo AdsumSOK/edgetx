@@ -28,15 +28,13 @@
 #include <QList>
 #include <QAbstractItemModel>
 
-class GenericPanel;
-class PrefsPanel;
+class AbstractPanel;
 
 // Base class for all Auto name prefixed widgets
 // Note: ths class cannot be a Qt object as it will trigger a compile time ambiguity in the inheriting class
 class AutoWidget
 {
-  friend class GenericPanel;
-  friend class PrefsPanel;
+  friend class AbstractPanel;
 
   public:
     explicit AutoWidget();
@@ -77,10 +75,10 @@ class AutoWidget
     void setAutoEnabled(bool enabled);
     void setAutoVisible(bool visible);
     void setLock(bool lock);
-    void setPanel(GenericPanel * panel);
+    void setPanel(AbstractPanel * panel);
 
   private:
-    GenericPanel *m_panel;
+    AbstractPanel *m_panel;
     bool m_lock;
 
     QList<AutoWidget *> m_buddyWidgets;

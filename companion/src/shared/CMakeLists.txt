@@ -2,6 +2,7 @@
 project(shared)
 
 set(${PROJECT_NAME}_NAMES
+  abstractpanel
   autobitmappedcheckbox
   autobitmappedcombobox
   autobitsetcheckbox

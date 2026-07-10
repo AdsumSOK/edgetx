@@ -22,8 +22,7 @@
 #include "prefs_panel.h"
 
 PrefsPanel::PrefsPanel(QWidget * parent):
-  QWidget(parent),
-  lock(false),
+  AbstractPanel(parent),
   grid(new GridLayout())
 {
 }
