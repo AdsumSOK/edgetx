@@ -25,7 +25,7 @@
 
 PrefsAppPanel::PrefsAppPanel(QWidget * parent):
   PrefsPanel(parent),
-  ui(new Ui::General)
+  ui(new Ui::PrefsApp)
 {
   ui->setupUi(this);
   lock = true;

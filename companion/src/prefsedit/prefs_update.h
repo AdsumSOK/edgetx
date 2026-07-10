@@ -21,10 +21,10 @@
 
 #pragma once
 
-#include "prefsedit.h"
+#include "prefs_edit.h"
 
 namespace Ui {
-  class Update;
+  class PrefsUpdate;
 }
 
 class UpdateFactories;
@@ -41,7 +41,7 @@ class PrefsUpdatePanel : public PrefsPanel
     virtual void update() override;
 
   private:
-    Ui::Update * ui;
+    Ui::PrefsUpdate * ui;
     UpdateFactories *factories;
     QLabel *lblName[MAX_COMPONENTS];
     QCheckBox *chkCheckForUpdate[MAX_COMPONENTS];

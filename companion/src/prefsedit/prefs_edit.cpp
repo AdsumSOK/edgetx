@@ -19,49 +19,14 @@
  * GNU General Public License for more details.
  */
 
-#include "prefsedit.h"
+#include "prefs_edit.h"
 //#include "prefs_app.h"
 //#include "prefs_profile.h"
 #include "prefs_simu.h"
 //#include "prefs_update.h"
 #include "ui_prefsedit.h"
+#include "appdata.h"
 #include "helpers.h"
-
-/*
-    PrefsPanel
-*/
-
-PrefsPanel::PrefsPanel(QWidget * parent):
-  QWidget(parent),
-  lock(false),
-  grid(new GridLayout())
-{
-}
-
-/*
-    PrefsScrollArea
-*/
-
-PrefsScrollArea::PrefsScrollArea(QWidget * parent, PrefsPanel * panel):
-  QScrollArea(parent),
-  panel(panel)
-{
-  setWidgetResizable(true);
-  setWidget(panel);
-  panel->installEventFilter(this);
-}
-
-bool PrefsScrollArea::eventFilter(QObject * o, QEvent * e)
-{
-  if (o == panel && e->type() == QEvent::Resize) {
-    setMinimumWidth(panel->minimumSizeHint().width() * 0.75);
-  }
-  return false;
-}
-
-/*
-    PrefsEditDialog
-*/
 
 PrefsEditDialog::PrefsEditDialog(QWidget * parent, UpdateFactories * factories) :
   QDialog(parent),

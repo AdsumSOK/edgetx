@@ -21,10 +21,10 @@
 
 #pragma once
 
-#include "prefsedit.h"
+#include "prefs_edit.h"
 
 namespace Ui {
-  class App;
+  class PrefsApp;
 }
 
 class PrefsAppPanel : public PrefsPanel
@@ -39,5 +39,5 @@ class PrefsAppPanel : public PrefsPanel
     virtual void update() override;
 
   private:
-    Ui::App * ui;
+    Ui::PrefsApp * ui;
 };

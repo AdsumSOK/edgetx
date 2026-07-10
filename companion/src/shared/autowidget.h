@@ -29,12 +29,14 @@
 #include <QAbstractItemModel>
 
 class GenericPanel;
+class PrefsPanel;
 
 // Base class for all Auto name prefixed widgets
 // Note: ths class cannot be a Qt object as it will trigger a compile time ambiguity in the inheriting class
 class AutoWidget
 {
   friend class GenericPanel;
+  friend class PrefsPanel;
 
   public:
     explicit AutoWidget();
@@ -55,6 +57,9 @@ class AutoWidget
     void setBindPostChanged(std::function<void()> fn);
     void setBindText(std::function<QString()> fn);
     void setBindVisible(std::function<bool()> pred);
+    void setBindSaveValue(std::function<void()> fn);
+    void setBindSetValue(std::function<QVariant()> fn);
+    void setBindSetSaveValue(std::function<QVariant()> fnSet, std::function<void()> fnSave);
 
   protected:
     virtual void setAutoModel(QAbstractItemModel * model) {};
@@ -74,7 +79,6 @@ class AutoWidget
     void setLock(bool lock);
     void setPanel(GenericPanel * panel);
 
-
   private:
     GenericPanel *m_panel;
     bool m_lock;
@@ -87,6 +91,8 @@ class AutoWidget
     std::function<QString()> m_text;
     std::function<bool()> m_visible;
     std::function<void()> m_postChanged;
+    std::function<void()> m_saveValue;
+    std::function<QVariant()> m_setValue;
 
     void dataChanged();
 };

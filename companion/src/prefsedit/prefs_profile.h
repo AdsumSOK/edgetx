@@ -21,11 +21,11 @@
 
 #pragma once
 
-#include "prefsedit.h"
+#include "prefs_edit.h"
 #include "eeprominterface.h"
 
 namespace Ui {
-  class Profile;
+  class PrefsProfile;
 }
 
 class FilteredItemModelFactory;
@@ -42,7 +42,7 @@ class PrefsProfilePanel : public PrefsPanel
     virtual void update() override;
 
   private:
-    Ui::Profile * ui;
+    Ui::PrefsProfile * ui;
     FilteredItemModelFactory *panelItemModels;
 
     void populateFirmwareOptions(const Firmware *);

@@ -21,13 +21,10 @@
 
 #pragma once
 
-#include "../storage/appdata.h"
 #include "gridlayout.h"
 
-#include <QDialog>
+#include <QWidget>
 #include <QScrollArea>
-
-class UpdateFactories;
 
 class PrefsEditDialog;
 
@@ -64,40 +61,4 @@ class PrefsScrollArea : public QScrollArea
 
   private:
     PrefsPanel * panel;
-};
-
-namespace Ui {
-  class PrefsEdit;
-}
-
-class PrefsEditDialog : public QDialog
-{
-    Q_OBJECT
-
-  public:
-    explicit PrefsEditDialog(QWidget * parent, UpdateFactories * factories);
-    virtual ~PrefsEditDialog();
-
-  public slots:
-    void accept() Q_DECL_OVERRIDE;
-    void setMainWinHasDirtyChild(bool value);
-
-  signals:
-    void firmwareProfileChanged();
-    void firmwareProfileAboutToChange(bool saveFiles = true);
-    void modified();
-
-  protected:
-    void closeEvent(QCloseEvent *event);
-
-  private slots:
-    void onTabModified();
-
-  private:
-    Ui::PrefsEdit *ui;
-    bool mainWinHasDirtyChild;
-    QList<PrefsPanel *> panels;
-
-    void addTab(PrefsPanel * panel, QString text);
-    void shrink();
 };

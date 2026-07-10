@@ -172,6 +172,11 @@ void AutoWidget::setBindEnabled(std::function<bool()> pred)
   m_enabled = std::move(pred);
 }
 
+void AutoWidget::setBindSaveValue(std::function<void()> fn)
+{
+  m_saveValue = std::move(fn);
+}
+
 void AutoWidget::setBindModel(std::function<QAbstractItemModel*()> fn)
 {
   m_model = std::move(fn);
@@ -180,6 +185,17 @@ void AutoWidget::setBindModel(std::function<QAbstractItemModel*()> fn)
 void AutoWidget::setBindPostChanged(std::function<void()> fn)
 {
   m_postChanged = std::move(fn);
+}
+
+void AutoWidget::setBindSetValue(std::function<QVariant()> fn)
+{
+  m_setValue = std::move(fn);
+}
+
+void AutoWidget::setBindSetSaveValue(std::function<QVariant()> fnSet, std::function<void()> fnSave)
+{
+  m_setValue = std::move(fnSet);
+  m_saveValue = std::move(fnSave);
 }
 
 void AutoWidget::setBindText(std::function<QString()> fn)

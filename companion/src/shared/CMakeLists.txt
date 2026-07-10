@@ -18,10 +18,11 @@ set(${PROJECT_NAME}_NAMES
   autotimeedit
   curveimagewidget
   curvedialog
+  exclusivecombogroup
   genericpanel
+  gridlayout
   scrollarea
   textvalidator
-  exclusivecombogroup
   widgetbindings
 )
 

@@ -32,7 +32,7 @@ constexpr char FIM_TEMPLATESETUP[]    {"Template Setup"};
 
 PrefsProfilePanel::PrefsProfilePanel(QWidget * parent):
   PrefsPanel(parent),
-  ui(new Ui::Profile)
+  ui(new Ui::PrefsProfile)
 {
   ui->setupUi(this);
   lock = true;

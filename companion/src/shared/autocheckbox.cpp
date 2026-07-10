@@ -36,6 +36,11 @@ AutoCheckBox::~AutoCheckBox()
 {
 }
 
+bool AutoCheckBox::getValue()
+{
+  return m_value;
+}
+
 void AutoCheckBox::onToggled(bool checked)
 {
   if (!lock()) {
@@ -71,11 +76,10 @@ void AutoCheckBox::setAutoText(QString text)
   QCheckBox::setText(text);
 }
 
-void AutoCheckBox::setValue(bool value, bool invert)
+void AutoCheckBox::setValue(bool value)
 {
   if (!m_field) {
     m_value = value;
-    m_invert = invert;
     updateValue();
   }
 }

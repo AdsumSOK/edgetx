@@ -2,8 +2,8 @@
 project(prefsedit)
 
 set(${PROJECT_NAME}_NAMES
-  gridlayout
-  prefsedit
+  prefs_panel
+  prefs_edit
   #prefs_app
   #prefs_profile
   prefs_simu

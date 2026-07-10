@@ -22,12 +22,12 @@
 #include "prefs_update.h"
 #include "ui_prefs_update.h"
 #include "appdata.h"
-#include "../updates/updatefactories.h"
-#include "../updates/updateoptionsdialog.h"
+#include "updatefactories.h"
+#include "updateoptionsdialog.h"
 
 PrefsUpdatePanel::PrefsUpdatePanel(QWidget * parent, UpdateFactories * factories):
   PrefsPanel(parent),
-  ui(new Ui::Update),
+  ui(new Ui::PrefsUpdate),
   factories(factories)
 {
   ui->setupUi(this);

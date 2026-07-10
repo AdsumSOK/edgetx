@@ -38,6 +38,8 @@ PrefsSimuPanel::PrefsSimuPanel(QWidget * parent) :
 
   grid->addLabel(tr("Screenshot Capture"));
   AutoCheckBox *chk = new AutoCheckBox(this, tr("only to clipboard"));
+  chk->setBindSetValue([&] { return g.simuSW(); });
+  chk->setBindSaveValue([&] { g.simuSW(chk->getValue()); });
   grid->addWidget(chk);
   grid->append();
 
@@ -87,6 +89,7 @@ PrefsSimuPanel::~PrefsSimuPanel()
 
 bool PrefsSimuPanel::save()
 {
+
   // TODO add items scattered elsewhere as they should only be applied on OK
   g.snapToClpbrd(true);
   g.snapshotDir(fileName);

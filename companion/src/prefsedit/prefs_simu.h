@@ -21,7 +21,7 @@
 
 #pragma once
 
-#include "prefsedit.h"
+#include "prefs_edit.h"
 
 class PrefsSimuPanel : public PrefsPanel
 {
