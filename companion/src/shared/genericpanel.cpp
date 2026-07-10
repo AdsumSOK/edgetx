@@ -30,3 +30,5 @@ GenericPanel::GenericPanel(QWidget * parent, ModelData * model, GeneralSettings 
   //board(firmware->getBoard()), TODO: as part of capabilities refactor
 {
 }
+
+GenericPanel::~GenericPanel() = default;

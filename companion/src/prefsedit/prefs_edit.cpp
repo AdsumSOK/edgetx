@@ -24,7 +24,7 @@
 //#include "prefs_profile.h"
 #include "prefs_simu.h"
 //#include "prefs_update.h"
-#include "ui_prefsedit.h"
+#include "ui_prefs_edit.h"
 #include "appdata.h"
 #include "helpers.h"
 

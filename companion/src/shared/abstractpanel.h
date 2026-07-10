@@ -37,7 +37,7 @@ class AbstractPanel : public QWidget
 
   public:
     AbstractPanel(QWidget *parent);
-    virtual ~AbstractPanel() = default;
+    virtual ~AbstractPanel();
 
   signals:
     void modified();

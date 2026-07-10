@@ -36,9 +36,9 @@ class PrefsPanel : public AbstractPanel
     friend class PrefsEditDialog;
 
     PrefsPanel(QWidget * parent);
-    virtual ~PrefsPanel() {}
+    virtual ~PrefsPanel();
 
-    virtual bool save() override {};
+    virtual bool save() override { return false; };
     virtual void update() override {};
 
   protected:

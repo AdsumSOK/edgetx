@@ -57,7 +57,7 @@ void AutoCheckBox::onToggled(bool checked)
   }
 }
 
-void AutoCheckBox::setField(bool & field, GenericPanel * panel, bool invert)
+void AutoCheckBox::setField(bool & field, AbstractPanel * panel, bool invert)
 {
   m_field = &field;
   m_invert = invert;

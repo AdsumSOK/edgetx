@@ -35,9 +35,9 @@ class GenericPanel : public AbstractPanel
 
   public:
     GenericPanel(QWidget *parent, ModelData * model, GeneralSettings & generalSettings, Firmware * firmware);
-    virtual ~GenericPanel() = default;
+    virtual ~GenericPanel();
 
-    virtual bool save() override {};
+    virtual bool save() override { return false; };
     virtual void update() override {};
 
   protected:

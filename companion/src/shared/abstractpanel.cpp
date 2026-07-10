@@ -36,6 +36,8 @@ AbstractPanel::AbstractPanel(QWidget * parent):
 {
 }
 
+AbstractPanel::~AbstractPanel() = default;
+
 void AbstractPanel::addLabel(QGridLayout *gridLayout, const QString &text, int col, bool minimize)
 {
   QLabel *label = new QLabel(this);

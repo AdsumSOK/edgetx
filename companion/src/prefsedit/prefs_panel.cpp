@@ -27,6 +27,8 @@ PrefsPanel::PrefsPanel(QWidget * parent):
 {
 }
 
+PrefsPanel::~PrefsPanel() = default;
+
 PrefsScrollArea::PrefsScrollArea(QWidget * parent, PrefsPanel * panel):
   QScrollArea(parent),
   panel(panel)

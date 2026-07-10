@@ -2,7 +2,6 @@
 project(shared)
 
 set(${PROJECT_NAME}_NAMES
-  abstractpanel
   autobitmappedcheckbox
   autobitmappedcombobox
   autobitsetcheckbox
@@ -20,11 +19,12 @@ set(${PROJECT_NAME}_NAMES
   curveimagewidget
   curvedialog
   exclusivecombogroup
-  genericpanel
   gridlayout
   scrollarea
   textvalidator
   widgetbindings
+  abstractpanel
+  genericpanel
 )
 
 AddHeadersSources()

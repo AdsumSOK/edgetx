@@ -38,7 +38,7 @@ class AutoCheckBox : public QCheckBox, public AutoWidget
     // not applicable to this widget
     void setBindModel(std::function<QAbstractItemModel*()> fn) = delete;
 
-    void setField(bool & field, GenericPanel * panel = nullptr, bool invert = false);
+    void setField(bool & field, AbstractPanel * panel = nullptr, bool invert = false);
     void setInvert(bool invert);
     // use for widget not bound to a memory address
     void setValue(bool value);
