@@ -25,6 +25,10 @@
 #include "hal/usb_driver.h"
 #include "hal/audio_driver.h"
 
+#if defined(STM32) && !defined(SIMU)
+#include "crash_capture.h"
+#endif
+
 #include "edgetx.h"
 #include "lua/lua_states.h"
 
@@ -172,13 +176,16 @@ void handleUsbConnection()
     // so re-evaluate the condition
     if (getSelectedUsbMode() != USB_UNSELECTED_MODE) {
       if (getSelectedUsbMode() == USB_MASS_STORAGE_MODE) {
+        crashCheckpoint(CKPT_ETX_CLOSE_ENTER);
         edgeTxClose(false);
+        crashCheckpoint(CKPT_ETX_CLOSE_DONE);
 #if defined(COLORLCD)
         usbConnectedWindow = new UsbSDConnected();
 #endif
       }
 #if defined(USB_SERIAL)
       else if (getSelectedUsbMode() == USB_SERIAL_MODE) {
+        crashCheckpoint(CKPT_VCP_INIT);
         serialInit(SP_VCP, serialGetMode(SP_VCP));
       }
 #endif

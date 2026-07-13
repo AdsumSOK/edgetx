@@ -34,6 +34,10 @@
 #include "hal.h"
 #include "debug.h"
 
+#if !defined(BOOT)
+#include "crash_capture.h"
+#endif
+
 #include "usb_descriptor.h"
 #include "usbd_storage_msd.h"
 
@@ -236,6 +240,9 @@ int8_t STORAGE_Read (uint8_t lun,
                    uint16_t blk_len)
 {
   WATCHDOG_SUSPEND(100/*1s*/);
+#if !defined(BOOT)
+  crashCheckpoint(CKPT_MSC_READ_ENTER);
+#endif
 
 #if USE_UF2_DRIVE
   if (lun == STORAGE_UF2_LUN) {
@@ -245,7 +252,12 @@ int8_t STORAGE_Read (uint8_t lun,
 #endif
 
   auto drv = storageGetDefaultDriver();
-  return (drv->read(0, buf, blk_addr, blk_len) == RES_OK) ? USBD_OK : USBD_FAIL;
+  int8_t ret =
+      (drv->read(0, buf, blk_addr, blk_len) == RES_OK) ? USBD_OK : USBD_FAIL;
+#if !defined(BOOT)
+  crashCheckpoint(CKPT_MSC_READ_DONE);
+#endif
+  return ret;
 }
 /**
   * @brief  Write data to the medium
@@ -258,6 +270,9 @@ int8_t STORAGE_Read (uint8_t lun,
 int8_t STORAGE_Write(uint8_t lun, uint8_t *buf, uint32_t blk_addr, uint16_t blk_len)
 {
   WATCHDOG_SUSPEND(500/*5s*/);
+#if !defined(BOOT)
+  crashCheckpoint(CKPT_MSC_WRITE_ENTER);
+#endif
 
 #if USE_UF2_DRIVE
   if (lun == STORAGE_UF2_LUN) {
@@ -272,7 +287,12 @@ int8_t STORAGE_Write(uint8_t lun, uint8_t *buf, uint32_t blk_addr, uint16_t blk_
 #endif
 
   auto drv = storageGetDefaultDriver();
-  return (drv->write(0, buf, blk_addr, blk_len) == RES_OK) ? USBD_OK : USBD_FAIL;
+  int8_t ret =
+      (drv->write(0, buf, blk_addr, blk_len) == RES_OK) ? USBD_OK : USBD_FAIL;
+#if !defined(BOOT)
+  crashCheckpoint(CKPT_MSC_WRITE_DONE);
+#endif
+  return ret;
 }
 
 /**

@@ -1,0 +1,62 @@
+/*
+ * Copyright (C) EdgeTX
+ *
+ * Based on code named
+ *   opentx - https://github.com/opentx/opentx
+ *   th9x - http://code.google.com/p/th9x
+ *   er9x - http://code.google.com/p/er9x
+ *   gruvin9x - http://code.google.com/p/gruvin9x
+ *
+ * License GPLv2: http://www.gnu.org/licenses/gpl-2.0.html
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+#pragma once
+
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+// Checkpoint ids: coarse trail of the USB code path, used to locate
+// lock-ups that end in a watchdog reset without any CPU fault.
+enum CrashCheckpoint {
+  CKPT_NONE             = 0,
+  CKPT_USB_START_ENTER  = 1,
+  CKPT_USB_START_DONE   = 2,
+  CKPT_USB_STOP         = 3,
+  CKPT_HID_UPDATE_ENTER = 4,
+  CKPT_HID_UPDATE_DONE  = 5,
+  CKPT_MSC_READ_ENTER   = 6,
+  CKPT_MSC_READ_DONE    = 7,
+  CKPT_MSC_WRITE_ENTER  = 8,
+  CKPT_MSC_WRITE_DONE   = 9,
+  CKPT_USB_MENU_OPEN    = 10,
+  CKPT_ETX_CLOSE_ENTER  = 11,
+  CKPT_ETX_CLOSE_DONE   = 12,
+  CKPT_VCP_INIT         = 13,
+};
+
+void crashCheckpoint(uint32_t id);
+void crashUsbIsrTick(void);
+
+// fault_type: exception vector number (3 = HardFault, ...)
+// stacked_frame: r0,r1,r2,r3,r12,lr,pc,xpsr as pushed by the core (or NULL)
+void crashCaptureFault(uint32_t fault_type, const uint32_t* stacked_frame);
+
+// Called once at startup when the SD card is mounted:
+// appends any pending crash record to /crash.log and clears it.
+void crashDumpIfAny(void);
+
+#ifdef __cplusplus
+}
+#endif

@@ -48,6 +48,10 @@ extern "C" {
 #include "hal.h"
 #include "debug.h"
 
+#if !defined(BOOT)
+#include "crash_capture.h"
+#endif
+
 #if defined(USE_USB_HS)
   #define DEVICE_ID DEVICE_HS
 #else
@@ -117,6 +121,9 @@ extern "C" void OTG_HS_IRQHandler()
 extern "C" void OTG_FS_IRQHandler()
 {
   DEBUG_INTERRUPT(INT_OTG_FS);
+#if !defined(BOOT)
+  crashUsbIsrTick();
+#endif
   HAL_PCD_IRQHandler(&hpcd_USB_OTG);
 }
 #endif
@@ -162,6 +169,9 @@ extern USBD_DFU_MediaTypeDef USBD_DFU_MEDIA_fops;
 
 void usbStart()
 {
+#if !defined(BOOT)
+  crashCheckpoint(CKPT_USB_START_ENTER);
+#endif
   USBD_Init(&hUsbDevice, &FS_Desc, DEVICE_ID);
   switch (getSelectedUsbMode()) {
     case USB_MASS_STORAGE_MODE:
@@ -207,10 +217,16 @@ void usbStart()
   if (USBD_Start(&hUsbDevice) == USBD_OK) {
     usbDriverStarted = true;
   }
+#if !defined(BOOT)
+  crashCheckpoint(CKPT_USB_START_DONE);
+#endif
 }
 
 void usbStop()
 {
+#if !defined(BOOT)
+  crashCheckpoint(CKPT_USB_STOP);
+#endif
   usbDriverStarted = false;
   USBD_DeInit(&hUsbDevice);
 }
@@ -260,6 +276,7 @@ void usbJoystickRestart()
 */
 void usbJoystickUpdate()
 {
+  crashCheckpoint(CKPT_HID_UPDATE_ENTER);
 #if !defined(USBJ_EX)
    static uint8_t HID_Buffer[HID_IN_PACKET];
 
@@ -290,5 +307,6 @@ void usbJoystickUpdate()
   usbReport_t ret = usbReport();
   USBD_HID_SendReport(&hUsbDevice, ret.ptr, ret.size);
 #endif
+  crashCheckpoint(CKPT_HID_UPDATE_DONE);
 }
 #endif

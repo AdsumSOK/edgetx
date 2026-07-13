@@ -175,6 +175,9 @@ endif()
 
 set(FIRMWARE_SRC ${FIRMWARE_SRC} syscalls.c)
 
+# USB crash diagnostic capture (firmware only)
+set(FIRMWARE_SRC ${FIRMWARE_SRC} targets/common/arm/stm32/crash_capture.cpp)
+
 set(TARGET_SRC ${TARGET_SRC} ../common/arm/stm32/cpu_id.cpp)
 set(SRC ${SRC} io/bootloader_flash.cpp)
 

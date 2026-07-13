@@ -22,6 +22,10 @@
 #include "cortex_m_isr.h"
 #include "stm32_cmsis.h"
 
+#if !defined(BOOT)
+#include "crash_capture.h"
+#endif
+
 #define GET_VECTACTIVE() \
   ((SCB->ICSR & SCB_ICSR_VECTACTIVE_Msk) >> SCB_ICSR_VECTACTIVE_Pos)
 
@@ -56,6 +60,10 @@ void default_isr_handler()
       __asm__("bkpt 2");
     }
   }
+#if !defined(BOOT)
+  crashCaptureFault(GET_VECTACTIVE(), 0);
+  NVIC_SystemReset();
+#endif
   while (1) {}
 }
 
@@ -73,6 +81,10 @@ typedef struct __attribute__((packed)) ContextStateFrame {
 __attribute__((optimize("O0")))
 void hard_fault_handler_c(sContextStateFrame *frame) {
   HALT_IF_DEBUGGING();
+#if !defined(BOOT)
+  crashCaptureFault(GET_VECTACTIVE(), (const uint32_t*)frame);
+  NVIC_SystemReset();
+#endif
 }
 
 void HardFault_Handler(void) {

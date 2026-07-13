@@ -35,6 +35,10 @@
 #include "hal/storage.h"
 #include "hal/watchdog_driver.h"
 #include "hal/abnormal_reboot.h"
+
+#if defined(STM32) && !defined(SIMU)
+#include "crash_capture.h"
+#endif
 #include "hal/usb_driver.h"
 #include "hal/audio_driver.h"
 #include "hal/rgbleds.h"
@@ -1492,6 +1496,11 @@ void edgeTxInit()
 #endif // defined(AUTOUPDATE)
 
     logsInit();
+
+#if defined(STM32) && !defined(SIMU)
+    // dump any pending USB crash diagnostic to /crash.log
+    crashDumpIfAny();
+#endif
   }
 
   luaInitMainState();
