@@ -24,3 +24,308 @@ Downloading to address = 0x08000000, size = 1597680
 Download done.
 File downloaded successfully
 Transitioning to dfuMANIFEST state
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: Invalid DFU suffix signature
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: state = dfuERROR, status = 10
+dfuERROR, clearing status
+Determining device status: state = dfuIDLE, status = 0
+dfuIDLE, continuing
+DFU mode device DFU version 011a
+Device returned transfer size 2048
+DfuSe interface name: "Internal Flash  "
+Downloading to address = 0x08000000, size = 1592592
+Download	[                         ]   0%            0 bytesDownload	[                         ]   0%            0 bytesDownload	[                         ]   0%        10240 bytesDownload	[                         ]   1%        16384 bytesDownload	[                         ]   1%        26624 bytesDownload	[                         ]   2%        32768 bytesDownload	[                         ]   2%        40960 bytesDownload	[                         ]   3%        49152 bytesDownload	[                         ]   3%        57344 bytesDownload	[=                        ]   4%        65536 bytesDownload	[=                        ]   4%        75776 bytesDownload	[=                        ]   5%        83968 bytesDownload	[=                        ]   5%        94208 bytesDownload	[=                        ]   6%       104448 bytesDownload	[=                        ]   7%       112640 bytesDownload	[=                        ]   7%       122880 bytesDownload	[==                       ]   8%       129024 bytesDownload	[==                       ]   8%       131072 bytesDownload	[==                       ]   8%       133120 bytesDownload	[==                       ]   8%       141312 bytesDownload	[==                       ]   9%       151552 bytesDownload	[==                       ]  10%       161792 bytesDownload	[==                       ]  10%       169984 bytesDownload	[==                       ]  11%       180224 bytesDownload	[==                       ]  11%       188416 bytesDownload	[===                      ]  12%       192512 bytesDownload	[===                      ]  12%       198656 bytesDownload	[===                      ]  13%       208896 bytesDownload	[===                      ]  13%       217088 bytesDownload	[===                      ]  14%       227328 bytesDownload	[===                      ]  14%       237568 bytesDownload	[===                      ]  15%       245760 bytesDownload	[====                     ]  16%       256000 bytesDownload	[====                     ]  16%       262144 bytesDownload	[====                     ]  16%       266240 bytesDownload	[====                     ]  17%       274432 bytesDownload	[====                     ]  17%       284672 bytesDownload	[====                     ]  18%       294912 bytesDownload	[====                     ]  19%       303104 bytesDownload	[====                     ]  19%       313344 bytesDownload	[=====                    ]  20%       319488 bytesDownload	[=====                    ]  20%       323584 bytesDownload	[=====                    ]  20%       331776 bytesDownload	[=====                    ]  21%       342016 bytesDownload	[=====                    ]  22%       352256 bytesDownload	[=====                    ]  22%       360448 bytesDownload	[=====                    ]  23%       370688 bytesDownload	[=====                    ]  23%       380928 bytesDownload	[======                   ]  24%       382976 bytesDownload	[======                   ]  24%       389120 bytesDownload	[======                   ]  24%       393216 bytesDownload	[======                   ]  25%       399360 bytesDownload	[======                   ]  25%       409600 bytesDownload	[======                   ]  26%       417792 bytesDownload	[======                   ]  26%       428032 bytesDownload	[======                   ]  27%       438272 bytesDownload	[=======                  ]  28%       446464 bytesDownload	[=======                  ]  28%       456704 bytesDownload	[=======                  ]  29%       466944 bytesDownload	[=======                  ]  29%       475136 bytesDownload	[=======                  ]  30%       485376 bytesDownload	[=======                  ]  30%       493568 bytesDownload	[=======                  ]  31%       503808 bytesDownload	[========                 ]  32%       509952 bytesDownload	[========                 ]  32%       514048 bytesDownload	[========                 ]  32%       522240 bytesDownload	[========                 ]  32%       524288 bytesDownload	[========                 ]  33%       532480 bytesDownload	[========                 ]  34%       542720 bytesDownload	[========                 ]  34%       550912 bytesDownload	[========                 ]  35%       561152 bytesDownload	[========                 ]  35%       571392 bytesDownload	[=========                ]  36%       573440 bytesDownload	[=========                ]  36%       579584 bytesDownload	[=========                ]  37%       589824 bytesDownload	[=========                ]  37%       600064 bytesDownload	[=========                ]  38%       608256 bytesDownload	[=========                ]  38%       618496 bytesDownload	[=========                ]  39%       626688 bytesDownload	[=========                ]  39%       636928 bytesDownload	[==========               ]  40%       638976 bytesDownload	[==========               ]  40%       647168 bytesDownload	[==========               ]  41%       655360 bytesDownload	[==========               ]  41%       665600 bytesDownload	[==========               ]  42%       675840 bytesDownload	[==========               ]  42%       684032 bytesDownload	[==========               ]  43%       694272 bytesDownload	[===========              ]  44%       702464 bytesDownload	[===========              ]  44%       704512 bytesDownload	[===========              ]  44%       712704 bytesDownload	[===========              ]  45%       722944 bytesDownload	[===========              ]  46%       733184 bytesDownload	[===========              ]  46%       741376 bytesDownload	[===========              ]  47%       751616 bytesDownload	[===========              ]  47%       761856 bytesDownload	[============             ]  48%       765952 bytesDownload	[============             ]  48%       770048 bytesDownload	[============             ]  48%       780288 bytesDownload	[============             ]  49%       786432 bytesDownload	[============             ]  49%       788480 bytesDownload	[============             ]  50%       798720 bytesDownload	[============             ]  50%       808960 bytesDownload	[============             ]  51%       817152 bytesDownload	[============             ]  51%       827392 bytesDownload	[=============            ]  52%       829440 bytesDownload	[=============            ]  52%       837632 bytesDownload	[=============            ]  53%       845824 bytesDownload	[=============            ]  53%       856064 bytesDownload	[=============            ]  54%       866304 bytesDownload	[=============            ]  54%       874496 bytesDownload	[=============            ]  55%       884736 bytesDownload	[==============           ]  56%       892928 bytesDownload	[==============           ]  56%       903168 bytesDownload	[==============           ]  57%       913408 bytesDownload	[==============           ]  57%       917504 bytesDownload	[==============           ]  57%       921600 bytesDownload	[==============           ]  58%       929792 bytesDownload	[==============           ]  59%       940032 bytesDownload	[==============           ]  59%       950272 bytesDownload	[===============          ]  60%       956416 bytesDownload	[===============          ]  60%       958464 bytesDownload	[===============          ]  60%       968704 bytesDownload	[===============          ]  61%       978944 bytesDownload	[===============          ]  61%       987136 bytesDownload	[===============          ]  62%       997376 bytesDownload	[===============          ]  63%      1007616 bytesDownload	[===============          ]  63%      1015808 bytesDownload	[================         ]  64%      1019904 bytesDownload	[================         ]  64%      1026048 bytesDownload	[================         ]  65%      1036288 bytesDownload	[================         ]  65%      1044480 bytesDownload	[================         ]  65%      1050624 bytesDownload	[================         ]  66%      1060864 bytesDownload	[================         ]  66%      1067008 bytesDownload	[================         ]  67%      1077248 bytesDownload	[=================        ]  68%      1083392 bytesDownload	[=================        ]  68%      1091584 bytesDownload	[=================        ]  68%      1097728 bytesDownload	[=================        ]  69%      1107968 bytesDownload	[=================        ]  69%      1114112 bytesDownload	[=================        ]  70%      1116160 bytesDownload	[=================        ]  70%      1126400 bytesDownload	[=================        ]  71%      1136640 bytesDownload	[=================        ]  71%      1144832 bytesDownload	[==================       ]  72%      1146880 bytesDownload	[==================       ]  72%      1155072 bytesDownload	[==================       ]  73%      1163264 bytesDownload	[==================       ]  73%      1173504 bytesDownload	[==================       ]  74%      1179648 bytesDownload	[==================       ]  74%      1183744 bytesDownload	[==================       ]  74%      1191936 bytesDownload	[==================       ]  75%      1202176 bytesDownload	[===================      ]  76%      1212416 bytesDownload	[===================      ]  76%      1220608 bytesDownload	[===================      ]  77%      1230848 bytesDownload	[===================      ]  77%      1241088 bytesDownload	[===================      ]  78%      1249280 bytesDownload	[===================      ]  79%      1259520 bytesDownload	[===================      ]  79%      1269760 bytesDownload	[====================     ]  80%      1275904 bytesDownload	[====================     ]  80%      1277952 bytesDownload	[====================     ]  80%      1288192 bytesDownload	[====================     ]  81%      1298432 bytesDownload	[====================     ]  82%      1306624 bytesDownload	[====================     ]  82%      1310720 bytesDownload	[====================     ]  82%      1316864 bytesDownload	[====================     ]  83%      1325056 bytesDownload	[====================     ]  83%      1335296 bytesDownload	[=====================    ]  84%      1339392 bytesDownload	[=====================    ]  84%      1345536 bytesDownload	[=====================    ]  85%      1353728 bytesDownload	[=====================    ]  85%      1363968 bytesDownload	[=====================    ]  86%      1374208 bytesDownload	[=====================    ]  86%      1382400 bytesDownload	[=====================    ]  87%      1392640 bytesDownload	[======================   ]  88%      1402880 bytesDownload	[======================   ]  88%      1411072 bytesDownload	[======================   ]  89%      1421312 bytesDownload	[======================   ]  89%      1431552 bytesDownload	[======================   ]  90%      1439744 bytesDownload	[======================   ]  90%      1441792 bytesDownload	[======================   ]  91%      1449984 bytesDownload	[======================   ]  91%      1458176 bytesDownload	[=======================  ]  92%      1466368 bytesDownload	[=======================  ]  92%      1468416 bytesDownload	[=======================  ]  92%      1478656 bytesDownload	[=======================  ]  93%      1486848 bytesDownload	[=======================  ]  94%      1497088 bytesDownload	[=======================  ]  94%      1507328 bytesDownload	[=======================  ]  95%      1515520 bytesDownload	[=======================  ]  95%      1525760 bytesDownload	[======================== ]  96%      1529856 bytesDownload	[======================== ]  96%      1536000 bytesDownload	[======================== ]  96%      1544192 bytesDownload	[======================== ]  97%      1554432 bytesDownload	[======================== ]  98%      1564672 bytesDownload	[======================== ]  98%      1572864 bytesDownload	[======================== ]  99%      1583104 bytesDownload	[======================== ]  99%      1591296 bytesDownload	[=========================] 100%      1592592 bytes
+Download done.
+File downloaded successfully
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: state = dfuIDLE, status = 0
+dfuIDLE, continuing
+DFU mode device DFU version 011a
+Device returned transfer size 2048
+DfuSe interface name: "Internal Flash  "
+Downloading to address = 0x081e0000, size = 4
+Download	[                         ]   0%            0 bytesDownload	[                         ]   0%            0 bytesDownload	[=========================] 100%            4 bytes
+Download done.
+File downloaded successfully
+Transitioning to dfuMANIFEST state
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: Invalid DFU suffix signature
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: state = dfuERROR, status = 10
+dfuERROR, clearing status
+Determining device status: state = dfuIDLE, status = 0
+dfuIDLE, continuing
+DFU mode device DFU version 011a
+Device returned transfer size 2048
+DfuSe interface name: "Internal Flash  "
+Downloading to address = 0x08000000, size = 1592592
+Download	[                         ]   0%            0 bytesDownload	[                         ]   0%            0 bytesDownload	[                         ]   0%         8192 bytesDownload	[                         ]   1%        16384 bytesDownload	[                         ]   1%        24576 bytesDownload	[                         ]   2%        32768 bytesDownload	[                         ]   2%        38912 bytesDownload	[                         ]   3%        49152 bytesDownload	[                         ]   3%        55296 bytesDownload	[=                        ]   4%        65536 bytesDownload	[=                        ]   4%        73728 bytesDownload	[=                        ]   5%        83968 bytesDownload	[=                        ]   5%        92160 bytesDownload	[=                        ]   6%       102400 bytesDownload	[=                        ]   7%       112640 bytesDownload	[=                        ]   7%       120832 bytesDownload	[==                       ]   8%       129024 bytesDownload	[==                       ]   8%       131072 bytesDownload	[==                       ]   8%       141312 bytesDownload	[==                       ]   9%       149504 bytesDownload	[==                       ]  10%       159744 bytesDownload	[==                       ]  10%       169984 bytesDownload	[==                       ]  11%       178176 bytesDownload	[==                       ]  11%       188416 bytesDownload	[===                      ]  12%       192512 bytesDownload	[===                      ]  12%       198656 bytesDownload	[===                      ]  12%       206848 bytesDownload	[===                      ]  13%       217088 bytesDownload	[===                      ]  14%       227328 bytesDownload	[===                      ]  14%       235520 bytesDownload	[===                      ]  15%       245760 bytesDownload	[====                     ]  16%       256000 bytesDownload	[====                     ]  16%       262144 bytesDownload	[====                     ]  16%       264192 bytesDownload	[====                     ]  17%       274432 bytesDownload	[====                     ]  17%       284672 bytesDownload	[====                     ]  18%       292864 bytesDownload	[====                     ]  19%       303104 bytesDownload	[====                     ]  19%       313344 bytesDownload	[=====                    ]  20%       319488 bytesDownload	[=====                    ]  20%       321536 bytesDownload	[=====                    ]  20%       331776 bytesDownload	[=====                    ]  21%       342016 bytesDownload	[=====                    ]  21%       350208 bytesDownload	[=====                    ]  22%       360448 bytesDownload	[=====                    ]  23%       370688 bytesDownload	[=====                    ]  23%       378880 bytesDownload	[======                   ]  24%       382976 bytesDownload	[======                   ]  24%       389120 bytesDownload	[======                   ]  24%       393216 bytesDownload	[======                   ]  25%       399360 bytesDownload	[======                   ]  25%       407552 bytesDownload	[======                   ]  26%       417792 bytesDownload	[======                   ]  26%       428032 bytesDownload	[======                   ]  27%       436224 bytesDownload	[=======                  ]  28%       446464 bytesDownload	[=======                  ]  28%       456704 bytesDownload	[=======                  ]  29%       464896 bytesDownload	[=======                  ]  29%       475136 bytesDownload	[=======                  ]  30%       485376 bytesDownload	[=======                  ]  30%       493568 bytesDownload	[=======                  ]  31%       503808 bytesDownload	[========                 ]  32%       509952 bytesDownload	[========                 ]  32%       514048 bytesDownload	[========                 ]  32%       522240 bytesDownload	[========                 ]  32%       524288 bytesDownload	[========                 ]  33%       532480 bytesDownload	[========                 ]  34%       542720 bytesDownload	[========                 ]  34%       550912 bytesDownload	[========                 ]  35%       561152 bytesDownload	[========                 ]  35%       571392 bytesDownload	[=========                ]  36%       573440 bytesDownload	[=========                ]  36%       579584 bytesDownload	[=========                ]  37%       589824 bytesDownload	[=========                ]  37%       600064 bytesDownload	[=========                ]  38%       608256 bytesDownload	[=========                ]  38%       618496 bytesDownload	[=========                ]  39%       628736 bytesDownload	[=========                ]  39%       636928 bytesDownload	[==========               ]  40%       638976 bytesDownload	[==========               ]  40%       647168 bytesDownload	[==========               ]  41%       655360 bytesDownload	[==========               ]  41%       657408 bytesDownload	[==========               ]  41%       665600 bytesDownload	[==========               ]  42%       675840 bytesDownload	[==========               ]  43%       686080 bytesDownload	[==========               ]  43%       694272 bytesDownload	[===========              ]  44%       702464 bytesDownload	[===========              ]  44%       704512 bytesDownload	[===========              ]  44%       714752 bytesDownload	[===========              ]  45%       722944 bytesDownload	[===========              ]  46%       733184 bytesdfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+dfu-util: Cannot claim interface
+Download	[===========              ]  46%       743424 bytesDownload	[===========              ]  47%       751616 bytesDownload	[===========              ]  47%       761856 bytesDownload	[============             ]  48%       765952 bytesDownload	[============             ]  48%       772096 bytesDownload	[============             ]  48%       780288 bytesDownload	[============             ]  49%       786432 bytesDownload	[============             ]  49%       788480 bytesDownload	[============             ]  50%       798720 bytesDownload	[============             ]  50%       808960 bytesDownload	[============             ]  51%       817152 bytesDownload	[============             ]  51%       827392 bytesDownload	[=============            ]  52%       829440 bytesDownload	[=============            ]  52%       837632 bytesDownload	[=============            ]  53%       845824 bytesDownload	[=============            ]  53%       856064 bytesDownload	[=============            ]  54%       866304 bytesDownload	[=============            ]  54%       874496 bytesdfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+dfu-util: Cannot claim interface
+Download	[=============            ]  55%       884736 bytesDownload	[==============           ]  56%       892928 bytesDownload	[==============           ]  56%       894976 bytesDownload	[==============           ]  56%       903168 bytesDownload	[==============           ]  57%       913408 bytesDownload	[==============           ]  57%       917504 bytesDownload	[==============           ]  57%       921600 bytesDownload	[==============           ]  58%       931840 bytesDownload	[==============           ]  59%       942080 bytesDownload	[==============           ]  59%       950272 bytesDownload	[===============          ]  60%       956416 bytesDownload	[===============          ]  60%       960512 bytesDownload	[===============          ]  60%       968704 bytesDownload	[===============          ]  61%       978944 bytesDownload	[===============          ]  62%       989184 bytesDownload	[===============          ]  62%       997376 bytesDownload	[===============          ]  63%      1007616 bytesDownload	[===============          ]  63%      1017856 bytesdfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Download	[================         ]  64%      1019904 bytesOpening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+dfu-util: Cannot claim interface
+Download	[================         ]  64%      1026048 bytesDownload	[================         ]  65%      1036288 bytesDownload	[================         ]  65%      1046528 bytesDownload	[================         ]  66%      1052672 bytesDownload	[================         ]  66%      1060864 bytesDownload	[================         ]  66%      1067008 bytesDownload	[================         ]  67%      1077248 bytesDownload	[=================        ]  68%      1083392 bytesDownload	[=================        ]  68%      1093632 bytesdfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: state = dfuDNLOAD-IDLE, status = 0
+aborting previous incomplete transfer
+Determining device status: state = dfuIDLE, status = 0
+dfuIDLE, continuing
+DFU mode device DFU version 011a
+Device returned transfer size 2048
+DfuSe interface name: "Internal Flash  "
+Downloading to address = 0x081e0000, size = 4
+Download	[                         ]   0%            0 bytesDownload	[                         ]   0%            0 bytesDownload	[=========================] 100%            4 bytes
+Download done.
+File downloaded successfully
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: Invalid DFU suffix signature
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: state = dfuIDLE, status = 0
+dfuIDLE, continuing
+DFU mode device DFU version 011a
+Device returned transfer size 2048
+DfuSe interface name: "Internal Flash  "
+Downloading to address = 0x08000000, size = 1592592
+Download	[                         ]   0%            0 bytesDownload	[                         ]   0%         2048 bytesDownload	[                         ]   0%        10240 bytesDownload	[                         ]   1%        18432 bytesDownload	[                         ]   1%        26624 bytesDownload	[                         ]   2%        32768 bytesDownload	[                         ]   2%        43008 bytesDownload	[                         ]   3%        49152 bytesDownload	[                         ]   3%        59392 bytesDownload	[=                        ]   4%        65536 bytesDownload	[=                        ]   4%        67584 bytesDownload	[=                        ]   4%        75776 bytesDownload	[=                        ]   5%        86016 bytesDownload	[=                        ]   6%        96256 bytesDownload	[=                        ]   6%       104448 bytesDownload	[=                        ]   7%       114688 bytesDownload	[=                        ]   7%       124928 bytesDownload	[==                       ]   8%       129024 bytesDownload	[==                       ]   8%       131072 bytesDownload	[==                       ]   8%       133120 bytesDownload	[==                       ]   9%       143360 bytesDownload	[==                       ]   9%       153600 bytesDownload	[==                       ]  10%       161792 bytesDownload	[==                       ]  10%       172032 bytesDownload	[==                       ]  11%       182272 bytesDownload	[==                       ]  11%       190464 bytesDownload	[===                      ]  12%       192512 bytesDownload	[===                      ]  12%       200704 bytesDownload	[===                      ]  13%       210944 bytesDownload	[===                      ]  13%       219136 bytesDownload	[===                      ]  14%       229376 bytesDownload	[===                      ]  15%       239616 bytesDownload	[===                      ]  15%       247808 bytesDownload	[====                     ]  16%       256000 bytesDownload	[====                     ]  16%       258048 bytesDownload	[====                     ]  16%       262144 bytesDownload	[====                     ]  16%       268288 bytesDownload	[====                     ]  17%       276480 bytesDownload	[====                     ]  18%       286720 bytesDownload	[====                     ]  18%       296960 bytesDownload	[====                     ]  19%       305152 bytesDownload	[====                     ]  19%       315392 bytesDownload	[=====                    ]  20%       319488 bytesDownload	[=====                    ]  20%       325632 bytesDownload	[=====                    ]  20%       333824 bytesDownload	[=====                    ]  21%       344064 bytesDownload	[=====                    ]  22%       354304 bytesDownload	[=====                    ]  22%       362496 bytesDownload	[=====                    ]  23%       372736 bytesDownload	[======                   ]  24%       382976 bytesDownload	[======                   ]  24%       391168 bytesDownload	[======                   ]  24%       393216 bytesDownload	[======                   ]  25%       401408 bytesDownload	[======                   ]  25%       411648 bytesDownload	[======                   ]  26%       419840 bytesDownload	[======                   ]  27%       430080 bytesDownload	[======                   ]  27%       440320 bytesDownload	[=======                  ]  28%       446464 bytesDownload	[=======                  ]  28%       448512 bytesDownload	[=======                  ]  28%       458752 bytesDownload	[=======                  ]  29%       468992 bytesDownload	[=======                  ]  29%       477184 bytesDownload	[=======                  ]  30%       487424 bytesDownload	[=======                  ]  31%       497664 bytesDownload	[=======                  ]  31%       505856 bytesDownload	[========                 ]  32%       509952 bytesDownload	[========                 ]  32%       516096 bytesDownload	[========                 ]  32%       524288 bytesDownload	[========                 ]  33%       526336 bytesDownload	[========                 ]  33%       534528 bytesDownload	[========                 ]  34%       544768 bytesDownload	[========                 ]  34%       555008 bytesDownload	[========                 ]  35%       563200 bytesDownload	[=========                ]  36%       573440 bytesDownload	[=========                ]  36%       583680 bytesDownload	[=========                ]  37%       591872 bytesDownload	[=========                ]  37%       602112 bytesDownload	[=========                ]  38%       612352 bytesDownload	[=========                ]  38%       620544 bytesDownload	[=========                ]  39%       630784 bytesDownload	[==========               ]  40%       638976 bytesDownload	[==========               ]  40%       641024 bytesDownload	[==========               ]  40%       649216 bytesDownload	[==========               ]  41%       655360 bytesDownload	[==========               ]  41%       659456 bytesDownload	[==========               ]  42%       669696 bytesDownload	[==========               ]  42%       677888 bytesDownload	[==========               ]  43%       688128 bytesDownload	[==========               ]  43%       698368 bytesDownload	[===========              ]  44%       702464 bytesDownload	[===========              ]  44%       706560 bytesDownload	[===========              ]  45%       716800 bytesDownload	[===========              ]  45%       727040 bytesDownload	[===========              ]  46%       735232 bytesDownload	[===========              ]  46%       745472 bytesDownload	[===========              ]  47%       755712 bytesDownload	[===========              ]  47%       763904 bytesDownload	[============             ]  48%       765952 bytesDownload	[============             ]  48%       774144 bytesDownload	[============             ]  49%       782336 bytesDownload	[============             ]  49%       786432 bytesDownload	[============             ]  49%       792576 bytesDownload	[============             ]  50%       802816 bytesDownload	[============             ]  50%       811008 bytesDownload	[============             ]  51%       821248 bytesDownload	[=============            ]  52%       829440 bytesDownload	[=============            ]  52%       831488 bytesDownload	[=============            ]  52%       839680 bytesDownload	[=============            ]  53%       849920 bytesDownload	[=============            ]  54%       860160 bytesDownload	[=============            ]  54%       868352 bytesDownload	[=============            ]  55%       878592 bytesDownload	[=============            ]  55%       888832 bytesDownload	[==============           ]  56%       892928 bytesDownload	[==============           ]  56%       897024 bytesDownload	[==============           ]  56%       907264 bytesDownload	[==============           ]  57%       917504 bytesDownload	[==============           ]  58%       925696 bytesDownload	[==============           ]  58%       933888 bytesDownload	[==============           ]  59%       944128 bytesDownload	[==============           ]  59%       954368 bytesDownload	[===============          ]  60%       956416 bytesDownload	[===============          ]  60%       962560 bytesDownload	[===============          ]  61%       972800 bytesDownload	[===============          ]  61%       983040 bytesDownload	[===============          ]  62%       991232 bytesDownload	[===============          ]  62%      1001472 bytesDownload	[===============          ]  63%      1011712 bytesDownload	[================         ]  64%      1019904 bytesDownload	[================         ]  64%      1030144 bytesDownload	[================         ]  65%      1040384 bytesDownload	[================         ]  65%      1048576 bytesDownload	[================         ]  66%      1054720 bytesDownload	[================         ]  66%      1064960 bytesDownload	[================         ]  67%      1071104 bytesDownload	[================         ]  67%      1081344 bytesDownload	[=================        ]  68%      1083392 bytesDownload	[=================        ]  68%      1087488 bytesDownload	[=================        ]  68%      1095680 bytesDownload	[=================        ]  69%      1101824 bytesDownload	[=================        ]  69%      1112064 bytesDownload	[=================        ]  69%      1114112 bytesDownload	[=================        ]  70%      1120256 bytesDownload	[=================        ]  70%      1130496 bytesDownload	[=================        ]  71%      1140736 bytesDownload	[==================       ]  72%      1146880 bytesDownload	[==================       ]  72%      1148928 bytesDownload	[==================       ]  72%      1159168 bytesDownload	[==================       ]  73%      1169408 bytesDownload	[==================       ]  73%      1177600 bytesDownload	[==================       ]  74%      1179648 bytesDownload	[==================       ]  74%      1187840 bytesDownload	[==================       ]  75%      1196032 bytesDownload	[==================       ]  75%      1206272 bytesDownload	[===================      ]  76%      1212416 bytesDownload	[===================      ]  76%      1216512 bytesDownload	[===================      ]  76%      1224704 bytesDownload	[===================      ]  77%      1234944 bytesDownload	[===================      ]  78%      1245184 bytesDownload	[===================      ]  78%      1253376 bytesDownload	[===================      ]  79%      1263616 bytesDownload	[===================      ]  79%      1273856 bytesDownload	[====================     ]  80%      1275904 bytesDownload	[====================     ]  80%      1282048 bytesDownload	[====================     ]  81%      1292288 bytesDownload	[====================     ]  81%      1302528 bytesDownload	[====================     ]  82%      1310720 bytesDownload	[====================     ]  82%      1320960 bytesDownload	[====================     ]  83%      1331200 bytesDownload	[=====================    ]  84%      1339392 bytesDownload	[=====================    ]  84%      1349632 bytesDownload	[=====================    ]  85%      1359872 bytesDownload	[=====================    ]  85%      1368064 bytesDownload	[=====================    ]  86%      1378304 bytesDownload	[=====================    ]  87%      1388544 bytesDownload	[=====================    ]  87%      1396736 bytesDownload	[======================   ]  88%      1402880 bytesDownload	[======================   ]  88%      1406976 bytesDownload	[======================   ]  88%      1417216 bytesDownload	[======================   ]  89%      1425408 bytesDownload	[======================   ]  90%      1435648 bytesDownload	[======================   ]  90%      1441792 bytesDownload	[======================   ]  90%      1443840 bytesDownload	[======================   ]  91%      1454080 bytesDownload	[======================   ]  91%      1464320 bytesDownload	[=======================  ]  92%      1466368 bytesDownload	[=======================  ]  92%      1472512 bytesDownload	[=======================  ]  93%      1482752 bytesDownload	[=======================  ]  93%      1492992 bytesDownload	[=======================  ]  94%      1501184 bytesDownload	[=======================  ]  94%      1511424 bytesDownload	[=======================  ]  95%      1521664 bytesDownload	[======================== ]  96%      1529856 bytesDownload	[======================== ]  96%      1540096 bytesDownload	[======================== ]  97%      1550336 bytesDownload	[======================== ]  97%      1558528 bytesDownload	[======================== ]  98%      1568768 bytesDownload	[======================== ]  98%      1572864 bytesDownload	[======================== ]  99%      1579008 bytesDownload	[======================== ]  99%      1587200 bytesDownload	[=========================] 100%      1592592 bytes
+Download done.
+File downloaded successfully
+Transitioning to dfuMANIFEST state
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: state = dfuERROR, status = 10
+dfuERROR, clearing status
+Determining device status: state = dfuIDLE, status = 0
+dfuIDLE, continuing
+DFU mode device DFU version 011a
+Device returned transfer size 2048
+DfuSe interface name: "Internal Flash  "
+Downloading to address = 0x081e0000, size = 4
+Download	[                         ]   0%            0 bytesdfu-util: Error during special command "ERASE_PAGE" get_status
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+dfu-util: Cannot set alternate interface
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: dfu-util: error get_status
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: dfu-util: error get_status
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: dfu-util: error get_status
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: dfu-util: error get_status
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: dfu-util: error get_status
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: dfu-util: error get_status
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: dfu-util: error get_status

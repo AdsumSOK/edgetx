@@ -7,3 +7,49 @@ ERROR
 [2026-07-13 12:44:03] phase 1: controle (prefetch ON), le crash doit se reproduire
 [2026-07-13 12:49:07] controle run 1: ERROR
 [2026-07-13 12:54:24] controle run 2: ERROR
+[2026-07-13 13:01:14] ===== bench start =====
+[2026-07-13 13:01:14] phase 1: controle (prefetch ON), le crash doit se reproduire
+[2026-07-13 13:06:18] controle run 1: ERROR
+[2026-07-13 13:07:22] ===== bench start =====
+[2026-07-13 13:07:22] phase 1: controle (prefetch ON), le crash doit se reproduire
+[2026-07-13 13:13:27] flash: candidates/c0-control-prefetch-on.bin
+[2026-07-13 13:19:46] pas de stockage USB apres 180s, attente DFU (max 32 min)
+[2026-07-13 13:19:46] controle run 1: CRASH
+[2026-07-13 13:19:46] controle valide: le banc reproduit le crash
+[2026-07-13 13:19:46] phase 2: candidat c1-noprefetch
+[2026-07-13 13:19:48] flash: candidates/c1-noprefetch.bin
+[2026-07-13 13:21:16] ===== bench start =====
+[2026-07-13 13:21:16] phase 1: controle (prefetch ON), le crash doit se reproduire
+[2026-07-13 13:21:18] flash: candidates/c0-control-prefetch-on.bin
+[2026-07-13 13:21:18] dfu-util a echoue
+[2026-07-13 13:21:18] controle run 1: ERROR
+[2026-07-13 13:21:35] flash: candidates/c0-control-prefetch-on.bin
+[2026-07-13 13:21:35] dfu-util a echoue
+[2026-07-13 13:21:35] controle run 2: ERROR
+[2026-07-13 13:21:52] flash: candidates/c0-control-prefetch-on.bin
+[2026-07-13 13:21:52] dfu-util a echoue
+[2026-07-13 13:21:52] controle run 3: ERROR
+[2026-07-13 13:22:07] BANC INVALIDE: le controle n'a pas produit de crash
+[2026-07-13 13:22:33] ===== bench start =====
+[2026-07-13 13:22:33] phase 1: controle (prefetch ON), le crash doit se reproduire
+[2026-07-13 13:22:35] flash: candidates/c0-control-prefetch-on.bin
+[2026-07-13 13:28:54] pas de stockage USB apres 180s, attente DFU (max 32 min)
+[2026-07-13 14:01:11] controle run 1: ERROR
+[2026-07-13 14:04:55] ===== bench start =====
+[2026-07-13 14:04:55] phase 1: controle (prefetch ON), le crash doit se reproduire
+[2026-07-13 14:23:49] flash: candidates/c0-control-prefetch-on.bin
+[2026-07-13 14:23:49] dfu-util essai 1 rate, retry
+[2026-07-13 14:23:54] dfu-util essai 2 rate, retry
+[2026-07-13 14:23:59] dfu-util essai 3 rate, retry
+[2026-07-13 14:24:04] dfu-util a echoue
+[2026-07-13 14:24:04] controle run 1: ERROR
+[2026-07-13 14:24:21] flash: candidates/c0-control-prefetch-on.bin
+[2026-07-13 14:24:21] dfu-util essai 1 rate, retry
+[2026-07-13 14:24:26] dfu-util essai 2 rate, retry
+[2026-07-13 14:24:31] dfu-util essai 3 rate, retry
+[2026-07-13 14:24:36] dfu-util a echoue
+[2026-07-13 14:24:36] controle run 2: ERROR
+[2026-07-13 14:24:53] flash: candidates/c0-control-prefetch-on.bin
+[2026-07-13 14:24:53] dfu-util essai 1 rate, retry
+[2026-07-13 14:24:58] dfu-util essai 2 rate, retry
+[2026-07-13 14:25:03] dfu-util essai 3 rate, retry

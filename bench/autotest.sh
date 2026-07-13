@@ -55,8 +55,11 @@ _dfu() { # retries a dfu-util download (stale interface, busy device...)
   local try
   for try in 1 2 3; do
     dfu-util -d "$DFU_ID" "$@" >> "$LOGDIR/dfu.log" 2>&1 && return 0
-    log "dfu-util essai $try rate, retry"
+    log "dfu-util essai $try rate, reset USB + retry"
     pkill -x dfu-util 2>/dev/null
+    # a crash-streak power-drop can leave the DFU control pipe wedged
+    # ("error get_status"); a USB device reset un-wedges it
+    python3 usbreset.py >> "$LOGDIR/dfu.log" 2>&1
     sleep 5
   done
   return 1

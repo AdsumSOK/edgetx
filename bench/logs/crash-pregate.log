@@ -1,0 +1,47 @@
+==== crash record ====
+fw: VERS: pre-2.12.2-selfbuild (84b52f5e)
+reset cause: 0 (1=WDG 2=SW)
+[bkp] fault=3 ipsr=3
+[bkp] pc=0810C836 lr=00000002 xpsr=21000253
+[bkp] cfsr=00080000 hfsr=40000000 bfar=E000ED38
+last checkpoint: 7
+usb session was open (not cleanly stopped), isr_count=7983
+======================
+==== crash record ====
+fw: VERS: pre-2.12.2-selfbuild (bc6b19f6)
+reset cause: 0 (1=WDG 2=SW)
+[bkp] fault=3 ipsr=3
+[bkp] pc=08106B36 lr=FFFFFFF1 xpsr=81000048
+[bkp] cfsr=00010000 hfsr=40000000 stack_low=1000FE20
+last checkpoint: 6
+usb session was open (not cleanly stopped), isr_count=34796
+======================
+==== crash record ====
+fw: VERS: pre-2.12.2-selfbuild (37870f09)
+reset cause: 0 (1=WDG 2=SW)
+[bkp] fault=3 ipsr=3
+[bkp] pc=0810A9F6 lr=08109F8B xpsr=81000053
+[bkp] cfsr=00010000 hfsr=40000000 stack_low=1000FE58
+last checkpoint: 7
+usb session was open (not cleanly stopped), isr_count=6953
+======================
+==== crash record ====
+fw: VERS: pre-2.12.2-selfbuild (fc73d5b6)
+reset cause: 0 (1=WDG 2=SW)
+flash_acr: 00000705
+[bkp] fault=3 ipsr=3
+[bkp] pc=08108836 lr=0810B459 xpsr=01000000
+[bkp] cfsr=00008200 hfsr=40000000 stack_low=1000FE64
+last checkpoint: 7
+usb session was open (not cleanly stopped), isr_count=3032
+======================
+==== crash record ====
+fw: VERS: pre-2.12.2-selfbuild (fc73d5b6)
+reset cause: 0 (1=WDG 2=SW)
+flash_acr: 00000705
+[bkp] fault=3 ipsr=3
+[bkp] pc=0810FADE lr=0810EDCB xpsr=61000000
+[bkp] cfsr=00008200 hfsr=40000000 stack_low=1000FE64
+last checkpoint: 7
+usb session was open (not cleanly stopped), isr_count=2743
+======================
