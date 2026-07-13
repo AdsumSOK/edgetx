@@ -53,3 +53,8 @@ ERROR
 [2026-07-13 14:24:53] dfu-util essai 1 rate, retry
 [2026-07-13 14:24:58] dfu-util essai 2 rate, retry
 [2026-07-13 14:25:03] dfu-util essai 3 rate, retry
+[2026-07-13 14:26:20] ===== bench start =====
+[2026-07-13 14:26:20] phase 1: controle (prefetch ON), le crash doit se reproduire
+[2026-07-13 14:26:22] flash: candidates/c0-control-prefetch-on.bin
+[2026-07-13 14:32:41] pas de stockage USB apres 180s, attente DFU (max 32 min)
+[2026-07-13 15:05:05] controle run 1: ERROR

@@ -70,17 +70,14 @@ flash() { # binfile
   # stray dfu-util from an aborted run would hold the interface
   pgrep -x dfu-util > /dev/null && { pkill -x dfu-util; sleep 2; }
   # 1) fresh power-on nonce, 2) firmware, 3) zero-length download with
-  # :leave = pure DfuSe jump, aimed at the APP vector table
-  # (0x08020000): jumping into the EdgeTX bootloader (0x08000000) from
-  # the DFU context hangs it (stale USB IRQs, no watchdog there); the
-  # app's fault handlers turn any stale-context fault into a clean
-  # self-healing reset instead
+  # :leave = pure DfuSe jump to the normal boot chain (bootloader ->
+  # app): safe now that Reset_Handler masks stale DFU interrupts
   head -c4 /dev/urandom > "$LOGDIR/.nonce"
   _dfu -a 0 -s 0x081E0000 -D "$LOGDIR/.nonce" || return 1
   sleep 1
   _dfu -a 0 -s 0x08000000 -D "$1" || return 1
   sleep 1
-  _dfu -a 0 -s 0x08020000:leave -D /dev/null
+  _dfu -a 0 -s 0x08000000:leave -D /dev/null
 }
 
 collect_crashlog() { # mountpoint tag

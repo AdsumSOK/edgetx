@@ -44,10 +44,31 @@
 // Linker script symbols
 extern uint32_t _sisr_vector;
 
+// Quiesce everything the ROM DFU (or any previous context) may have
+// left armed, then re-allow interrupts: with every NVIC source
+// disabled and cleared, nothing can fire until drivers re-enable
+// their own lines.
+BOOTSTRAP void disable_all_irqs(void)
+{
+  SysTick->CTRL = 0;
+  for (unsigned i = 0; i < 8; i++) {
+    NVIC->ICER[i] = 0xFFFFFFFF;
+    NVIC->ICPR[i] = 0xFFFFFFFF;
+  }
+  __enable_irq();
+}
+
 NAKED BOOTSTRAP void Reset_Handler()
 {
+  // Entered from the ROM DFU "leave" command, interrupts may still be
+  // enabled with stale USB IRQs pending and VTOR pointing at the ROM:
+  // mask everything first, init code will re-enable when ready
   asm inline (
+    "cpsid i          \n"
     "ldr sp, =_estack \n"
+  );
+  asm inline (
+    "bl disable_all_irqs \n"
   );
 
 #if defined(BOOT)
