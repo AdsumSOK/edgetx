@@ -3,3 +3,7 @@
 [2026-07-13 12:26:09] flash: candidates/c0-control-prefetch-on.bin
 [2026-07-13 12:31:24] controle run 1: [2026-07-13 12:26:09] flash: candidates/c0-control-prefetch-on.bin
 ERROR
+[2026-07-13 12:44:03] ===== bench start =====
+[2026-07-13 12:44:03] phase 1: controle (prefetch ON), le crash doit se reproduire
+[2026-07-13 12:49:07] controle run 1: ERROR
+[2026-07-13 12:54:24] controle run 2: ERROR

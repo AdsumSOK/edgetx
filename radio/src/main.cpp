@@ -155,7 +155,9 @@ void handleUsbConnection()
   // test bench: power off after the test window; with USB still
   // plugged the radio drops to DFU where the bench can reflash it
   if (get_tmr10ms() > (DIAG_AUTOTEST_OFF_MS / 10)) {
+    benchSessionDone();
     boardOff();
+    NVIC_SystemReset();
   }
 #endif
 

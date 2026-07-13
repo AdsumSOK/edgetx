@@ -1471,8 +1471,14 @@ void edgeTxInit()
   BACKLIGHT_ENABLE(); // we start the backlight during the startup animation
 
 #if defined(DIAG_AUTOTEST) && !defined(SIMU)
-  // test bench: always latch power, never wait for the power button
-  pwrOn();
+  // test bench: latch power only for a fresh bench nonce (or to resume
+  // after a mid-session crash); otherwise drop power -> DFU
+  if (benchShouldPowerOn()) {
+    pwrOn();
+  } else {
+    boardOff();
+    NVIC_SystemReset();
+  }
 #elif defined(STARTUP_ANIMATION)
   if (WAS_RESET_BY_WATCHDOG_OR_SOFTWARE()) {
     pwrOn();

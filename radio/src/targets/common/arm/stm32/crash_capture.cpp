@@ -142,16 +142,56 @@ extern "C" void crashUsbIsrTick(void)
     RTC->BKP18R = USB_MARKER_BASE | (_usb_isr_count & 0xFFFF);
 }
 
+extern "C" void pwrOff();
+
+// Release the power latch and reset: with USB plugged the radio comes
+// back up in ROM DFU (BOOT0 path), where the bench can flash it.
+static void _bench_power_drop(void)
+{
+  pwrOff();
+  for (volatile uint32_t i = 0; i < 2000000; ++i);  // let the latch drop
+  NVIC_SystemReset();
+  while (1);
+}
+
+extern "C" void benchSessionDone(void)
+{
+  RCC->APB1ENR |= RCC_APB1ENR_PWREN;
+  PWR->CR |= PWR_CR_DBP;
+  RTC->BKP5R = *(volatile uint32_t*)BENCH_NONCE_ADDR;  // consume nonce
+  RTC->BKP4R = 1;                                      // gate closed
+}
+
+extern "C" int benchShouldPowerOn(void)
+{
+  uint32_t nonce = *(volatile uint32_t*)BENCH_NONCE_ADDR;
+
+  RCC->APB1ENR |= RCC_APB1ENR_PWREN;
+  PWR->CR |= PWR_CR_DBP;
+
+  // fresh nonce from the bench: new session
+  if (nonce != 0xFFFFFFFF && nonce != RTC->BKP5R) {
+    RTC->BKP4R = 0;  // gate open for this session
+    return 1;
+  }
+  // mid-session crash recovery: resume unless the gate was closed
+  if (RTC->BKP4R == 0 && WAS_RESET_BY_WATCHDOG_OR_SOFTWARE())
+    return 1;
+  return 0;
+}
+
 // Called from the 1ms timer ISR: hard power-off after the test window,
 // even if the main loop never came up (blocking popup, init hang...).
-extern "C" void pwrOff();
 extern "C" void crashAutotestTick1ms(void)
 {
 #if defined(DIAG_AUTOTEST)
   // 2 min after the clean boardOff() path: only fires if the main
   // loop is stuck (blocking popup, init hang...)
   static uint32_t ms;
-  if (++ms > DIAG_AUTOTEST_OFF_MS + 2 * 60 * 1000) pwrOff();
+  if (++ms > DIAG_AUTOTEST_OFF_MS + 2 * 60 * 1000) {
+    benchSessionDone();
+    _bench_power_drop();
+  }
 #endif
 }
 
@@ -203,12 +243,14 @@ extern "C" void crashCaptureFault(uint32_t fault_type,
   RTC->BKP19R = cd->xpsr;
 
   // Boot-crash-loop breaker: BKP7R counts consecutive faults (cleared
-  // by a successful boot dump). After 3, power off instead of
-  // resetting: with USB plugged the radio then lands in DFU where the
-  // test bench can reflash it.
+  // by a successful boot dump). After 3, end the bench session: the
+  // radio drops to DFU where the test bench can reflash it.
   uint32_t crash_streak = RTC->BKP7R + 1;
   RTC->BKP7R = crash_streak;
-  if (crash_streak >= 3) pwrOff();
+  if (crash_streak >= 3) {
+    benchSessionDone();
+    _bench_power_drop();
+  }
 }
 
 static void _append_line(FIL* f, const char* line)

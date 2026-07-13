@@ -53,7 +53,12 @@ mount_disk() {
 
 flash() { # binfile
   log "flash: $1"
-  dfu-util -d "$DFU_ID" -a 0 -s 0x08000000:leave -D "$1" \
+  # 1) firmware (stay in DFU), 2) fresh power-on nonce, then boot
+  dfu-util -d "$DFU_ID" -a 0 -s 0x08000000 -D "$1" \
+    >> "$LOGDIR/dfu.log" 2>&1 || return 1
+  sleep 1
+  head -c4 /dev/urandom > "$LOGDIR/.nonce"
+  dfu-util -d "$DFU_ID" -a 0 -s 0x081E0000:leave -D "$LOGDIR/.nonce" \
     >> "$LOGDIR/dfu.log" 2>&1
 }
 

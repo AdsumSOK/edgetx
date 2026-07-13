@@ -29,6 +29,22 @@
 #define DIAG_AUTOTEST 1
 #define DIAG_AUTOTEST_OFF_MS (25 * 60 * 1000)
 
+// The bench writes a fresh 4-byte nonce here (via DFU) after each
+// firmware download; the app only latches power for a nonce it has
+// not consumed yet, so ending a session reliably drops back to DFU.
+#define BENCH_NONCE_ADDR 0x081E0000
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+// 1 = latch power and run a bench session, 0 = release power -> DFU
+int benchShouldPowerOn(void);
+// consume the current nonce: next boot will not power on
+void benchSessionDone(void);
+#ifdef __cplusplus
+}
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif
