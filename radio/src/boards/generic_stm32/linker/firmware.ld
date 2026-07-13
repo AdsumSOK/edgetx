@@ -33,6 +33,30 @@ SECTIONS
 
   _isr_load = LOADADDR(.isr_vector);
 
+  /* Hot interrupt-path code executed from RAM: on marginal units,
+     instruction fetches from high flash banks get corrupted under
+     heavy IRQ/DMA load (TX16S USB crash) - claimed before .text so
+     these input sections land here */
+  .fastcode :
+  {
+    . = ALIGN(4);
+    _sfastcode = .;
+    *ll_usb*(.text .text.*)
+    *hal_pcd*(.text .text.*)
+    *usb_driver*(.text .text.*)
+    *usbd_conf*(.text .text.*)
+    *usbd_core*(.text .text.*)
+    *usbd_ioreq*(.text .text.*)
+    *usbd_ctlreq*(.text .text.*)
+    *usbd_msc*(.text .text.*)
+    *usbd_storage_msd*(.text .text.*)
+    *diskio_sdio*(.text .text.*)
+    . = ALIGN(4);
+    _efastcode = .;
+  } > REGION_BSS AT> REGION_TEXT_STORAGE
+
+  _fastcode_load = LOADADDR(.fastcode);
+
   /* Main code section */
   .text (READONLY) :
   {
