@@ -701,6 +701,11 @@ static void checkFailsafe()
 #if defined(GUI)
 void checkAll(bool isBootCheck)
 {
+#if defined(DIAG_AUTOTEST) && !defined(SIMU)
+  // test bench: no blocking startup warnings, the bench needs the
+  // main loop (and thus USB handling) to come up unattended
+  return;
+#endif
   checkSDfreeStorage();
 
   // we don't check the throttle stick if the radio is not calibrated

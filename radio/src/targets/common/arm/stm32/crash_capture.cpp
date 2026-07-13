@@ -142,6 +142,19 @@ extern "C" void crashUsbIsrTick(void)
     RTC->BKP18R = USB_MARKER_BASE | (_usb_isr_count & 0xFFFF);
 }
 
+// Called from the 1ms timer ISR: hard power-off after the test window,
+// even if the main loop never came up (blocking popup, init hang...).
+extern "C" void pwrOff();
+extern "C" void crashAutotestTick1ms(void)
+{
+#if defined(DIAG_AUTOTEST)
+  // 2 min after the clean boardOff() path: only fires if the main
+  // loop is stuck (blocking popup, init hang...)
+  static uint32_t ms;
+  if (++ms > DIAG_AUTOTEST_OFF_MS + 2 * 60 * 1000) pwrOff();
+#endif
+}
+
 extern "C" void crashCaptureFault(uint32_t fault_type,
                                   const uint32_t* stacked_frame)
 {
@@ -188,6 +201,14 @@ extern "C" void crashCaptureFault(uint32_t fault_type,
   RTC->BKP15R = cd->hfsr;
   RTC->BKP16R = cd->stack_low;  // more useful than BFAR for this hunt
   RTC->BKP19R = cd->xpsr;
+
+  // Boot-crash-loop breaker: BKP7R counts consecutive faults (cleared
+  // by a successful boot dump). After 3, power off instead of
+  // resetting: with USB plugged the radio then lands in DFU where the
+  // test bench can reflash it.
+  uint32_t crash_streak = RTC->BKP7R + 1;
+  RTC->BKP7R = crash_streak;
+  if (crash_streak >= 3) pwrOff();
 }
 
 static void _append_line(FIL* f, const char* line)
@@ -312,6 +333,7 @@ extern "C" void crashDumpIfAny(void)
   // clear records
   _crash_data.magic = 0;
   PWR->CR |= PWR_CR_DBP;
+  RTC->BKP7R = 0;  // boot reached the dump: reset the crash streak
   RTC->BKP8R = 0;
   RTC->BKP9R = 0;
   RTC->BKP10R = 0;

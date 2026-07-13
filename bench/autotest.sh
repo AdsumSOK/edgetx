@@ -2,13 +2,13 @@
 # Autonomous USB-crash test bench for TX16S
 #
 # Loop: wait for DFU -> flash candidate -> firmware boots (harness:
-# auto power-on + auto mass-storage) -> stress-read the exposed SD
-# over USB -> verdict:
-#   CRASH = storage device disappears and DFU comes back early
+# auto power-on + auto mass-storage, hard power-off from the 1ms ISR
+# after 27 min, crash-loop breaker after 3 consecutive faults) ->
+# stress-read the exposed SD over USB -> verdict:
+#   CRASH = storage disappears / DFU back before the stress window ends
 #   PASS  = survives STRESS_MINUTES of continuous reads
-# The radio powers itself off (-> DFU) after 25 min in any case.
 #
-# Results in bench/logs/, verdict in bench/logs/VERDICT when done.
+# Results in bench/logs/, final verdict in bench/logs/VERDICT.
 
 set -u
 cd "$(dirname "$0")"
@@ -17,12 +17,15 @@ DFU_ID="0483:df11"
 LABEL="OPENTX"
 STRESS_MINUTES=${STRESS_MINUTES:-20}
 RUNS_TO_PASS=${RUNS_TO_PASS:-3}
+MAX_ERRORS_PER_RUN=3
 LOGDIR="logs"
-TS() { date '+%Y-%m-%d %H:%M:%S'; }
-log() { echo "[$(TS)] $*" | tee -a "$LOGDIR/bench.log"; }
 
-dfu_present()  { lsusb -d "$DFU_ID" > /dev/null 2>&1; }
-disk_path()    { readlink -f "/dev/disk/by-label/$LABEL" 2>/dev/null; }
+TS() { date '+%Y-%m-%d %H:%M:%S'; }
+# log to file + stderr only: run_once's stdout is its verdict
+log() { echo "[$(TS)] $*" >> "$LOGDIR/bench.log"; echo "[$(TS)] $*" >&2; }
+
+dfu_present() { lsusb -d "$DFU_ID" > /dev/null 2>&1; }
+disk_path()   { readlink -f "/dev/disk/by-label/$LABEL" 2>/dev/null; }
 
 wait_dfu() { # timeout_s
   local t=$1
@@ -52,104 +55,115 @@ flash() { # binfile
   log "flash: $1"
   dfu-util -d "$DFU_ID" -a 0 -s 0x08000000:leave -D "$1" \
     >> "$LOGDIR/dfu.log" 2>&1
-  return $?
 }
 
 collect_crashlog() { # mountpoint tag
   local mp=$1 tag=$2
   if [ -f "$mp/crash.log" ]; then
-    cp "$mp/crash.log" "$LOGDIR/crash-$tag.log"
-    log "crash.log collecte ($(wc -l < "$mp/crash.log") lignes)"
+    cp "$mp/crash.log" "$LOGDIR/crash-$tag.log" 2>/dev/null
+    log "crash.log: $(grep -c '==== crash record' "$mp/crash.log") record(s)"
   fi
 }
 
-# one run; echoes CRASH / PASS / ERROR
+# One run; stdout = verdict: CRASH | PASS | ERROR
 run_once() { # binfile tag
   local bin=$1 tag=$2
 
-  if ! wait_dfu 180; then echo ERROR; return; fi
+  if ! wait_dfu 300; then echo ERROR; return; fi
   sleep 2
-  if ! flash "$bin"; then echo ERROR; return; fi
+  if ! flash "$bin"; then log "dfu-util a echoue"; echo ERROR; return; fi
 
-  if ! wait_disk 120; then
-    # firmware did not reach mass-storage: either it crashed at boot
-    # (DFU back) or something else went wrong
-    dfu_present && { echo CRASH; return; }
-    echo ERROR; return
+  if ! wait_disk 180; then
+    # no mass storage: boot crash-loop or stuck main loop; the
+    # harness (streak breaker / ISR power-off) brings DFU back
+    log "pas de stockage USB apres 180s, attente DFU (max 32 min)"
+    if wait_dfu 1920; then echo CRASH; else echo ERROR; fi
+    return
   fi
 
   local mp; mp=$(mount_disk)
-  if [ -z "$mp" ]; then echo ERROR; return; fi
+  if [ -z "$mp" ]; then log "montage impossible"; echo ERROR; return; fi
   collect_crashlog "$mp" "$tag"
 
-  # build the stress file list (biggest files first)
   local files
   files=$(find "$mp" -type f -size +64k 2>/dev/null | head -40)
   [ -z "$files" ] && files=$(find "$mp" -type f 2>/dev/null | head -100)
 
-  local end=$((SECONDS + STRESS_MINUTES * 60))
+  local start=$SECONDS end=$((SECONDS + STRESS_MINUTES * 60))
+  local alive=1
   while ((SECONDS < end)); do
     while IFS= read -r f; do
       md5sum "$f" > /dev/null 2>&1
       if [ ! -e "$mp" ] || ! mountpoint -q "$mp" 2>/dev/null; then
-        break 2
+        alive=0; break
       fi
     done <<< "$files"
-    find "$mp" -type f > /dev/null 2>&1   # metadata stress
+    ((alive)) || break
+    find "$mp" -type f > /dev/null 2>&1
   done
 
-  if ((SECONDS < end)); then
-    # device vanished before the end of the stress window
-    if wait_dfu 60; then echo CRASH; else echo ERROR; fi
+  if ((!alive)); then
+    log "stockage disparu apres $((SECONDS - start))s de stress"
+    if wait_dfu 120; then echo CRASH; else echo ERROR; fi
     return
   fi
 
-  # survived the stress window: unmount and wait for the radio's own
-  # timed power-off to bring DFU back for the next flash
+  # survived: unmount, then wait for the radio's own timed power-off
+  # (25 min uptime) to bring DFU back for the next flash
   udisksctl unmount -b "$(disk_path)" --no-user-interaction \
     > /dev/null 2>&1
-  if wait_dfu 600; then echo PASS; else echo ERROR; fi
+  log "stress tenu ${STRESS_MINUTES} min, attente du power-off radio"
+  if wait_dfu 900; then echo PASS; else echo ERROR; fi
+}
+
+# Runs candidate up to RUNS_TO_PASS clean runs; stdout = FAIL | OK
+test_candidate() { # binfile name expect_crash(0/1)
+  local bin=$1 name=$2
+  local passes=0 crashes=0 errors=0
+  while ((passes < RUNS_TO_PASS && errors < MAX_ERRORS_PER_RUN)); do
+    local r
+    r=$(run_once "$bin" "$name-p$passes-c$crashes-e$errors")
+    log "$name: $r (passes=$passes crashes=$crashes errors=$errors)"
+    case "$r" in
+      PASS)  ((passes++)) ;;
+      CRASH) ((crashes++)); echo FAIL; return ;;
+      *)     ((errors++)); sleep 15 ;;
+    esac
+  done
+  ((passes >= RUNS_TO_PASS)) && echo OK || echo FAIL
 }
 
 mkdir -p "$LOGDIR"
 log "===== bench start ====="
 
-# Phase 1: control build must reproduce the crash, otherwise the
+# Phase 1: the control build (prefetch ON) must crash, otherwise the
 # bench proves nothing
-log "phase 1: controle (prefetch ON) - le crash doit se reproduire"
-control_crashed=0
+log "phase 1: controle (prefetch ON), le crash doit se reproduire"
+control_ok=0
 for i in 1 2 3; do
   r=$(run_once candidates/c0-control-prefetch-on.bin "c0-run$i")
   log "controle run $i: $r"
-  [ "$r" = CRASH ] && { control_crashed=1; break; }
-  [ "$r" = ERROR ] && sleep 10
+  if [ "$r" = CRASH ]; then control_ok=1; break; fi
+  [ "$r" = ERROR ] && sleep 15
 done
-if [ "$control_crashed" = 0 ]; then
-  log "ECHEC DU BANC: le controle n'a pas produit de crash en 3 runs"
-  echo "BENCH_INVALID: control did not crash" > "$LOGDIR/VERDICT"
+if ((!control_ok)); then
+  log "BANC INVALIDE: le controle n'a pas produit de crash"
+  echo "BENCH_INVALID" > "$LOGDIR/VERDICT"
   exit 2
 fi
+log "controle valide: le banc reproduit le crash"
 
-# Phase 2: candidates in order; first one with RUNS_TO_PASS clean
-# runs wins
+# Phase 2: candidates in order
 for cand in candidates/c[1-9]*.bin; do
   name=$(basename "$cand" .bin)
   log "phase 2: candidat $name"
-  passes=0
-  for ((i = 1; i <= RUNS_TO_PASS; i++)); do
-    r=$(run_once "$cand" "$name-run$i")
-    log "$name run $i: $r"
-    case "$r" in
-      PASS)  ((passes++)) ;;
-      CRASH) break ;;
-      ERROR) sleep 10; ((i--)) || true ;;
-    esac
-  done
-  if ((passes >= RUNS_TO_PASS)); then
-    log "VERDICT: $name PASSE ($passes runs propres)"
+  v=$(test_candidate "$cand" "$name")
+  if [ "$v" = OK ]; then
+    log "VERDICT: $name PASSE ($RUNS_TO_PASS runs propres)"
     echo "SUCCESS: $name" > "$LOGDIR/VERDICT"
     exit 0
   fi
+  log "$name: elimine"
 done
 
 log "VERDICT: aucun candidat n'a passe"

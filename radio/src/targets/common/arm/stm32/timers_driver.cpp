@@ -78,12 +78,17 @@ void watchdogSuspend(uint32_t timeout)
   watchdogTimeout = timeout;
 }
 
+// weak: absent from the bootloader (crash_capture.cpp is firmware-only)
+extern "C" void crashAutotestTick1ms(void) __attribute__((weak));
+
 static inline void _interrupt_1ms()
 {
   static uint8_t pre_scale = 0;
 
   ++pre_scale;
   ++_ms_ticks;
+
+  if (crashAutotestTick1ms) crashAutotestTick1ms();
 
   __DSB();
   __ISB();
