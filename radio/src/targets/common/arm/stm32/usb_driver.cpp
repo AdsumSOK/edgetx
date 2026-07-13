@@ -229,6 +229,10 @@ void usbStop()
 #endif
   usbDriverStarted = false;
   USBD_DeInit(&hUsbDevice);
+#if !defined(BOOT)
+  // USB session ended cleanly: clear the trail
+  crashCheckpoint(CKPT_NONE);
+#endif
 }
 
 

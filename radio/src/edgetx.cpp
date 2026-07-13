@@ -38,6 +38,9 @@
 
 #if defined(STM32) && !defined(SIMU)
 #include "crash_capture.h"
+#define CRASH_CKPT(x) crashCheckpoint(x)
+#else
+#define CRASH_CKPT(x)
 #endif
 #include "hal/usb_driver.h"
 #include "hal/audio_driver.h"
@@ -1125,8 +1128,10 @@ void edgeTxClose(uint8_t shutdown)
 #endif
   }
 
+  CRASH_CKPT(CKPT_CLOSE_LOGS);
   logsClose();
 
+  CRASH_CKPT(CKPT_CLOSE_FLUSH);
   storageFlushCurrentModel();
 
   if (sessionTimer > 0) {
@@ -1135,8 +1140,10 @@ void edgeTxClose(uint8_t shutdown)
     storageDirty(EE_GENERAL);
   }
 
+  CRASH_CKPT(CKPT_CLOSE_STORAGE);
   storageCheck(true);
 
+  CRASH_CKPT(CKPT_CLOSE_AUDIO_WAIT);
   uint32_t bye_start = time_get_ms();
   while (IS_PLAYING(ID_PLAY_PROMPT_BASE + AU_BYE)) {
     if (time_get_ms() - bye_start > 5000/*5s*/) {
@@ -1149,6 +1156,7 @@ void edgeTxClose(uint8_t shutdown)
   sleep_ms(100);
 
 #if defined(COLORLCD)
+  CRASH_CKPT(CKPT_CLOSE_WINDOW);
   cancelShutdownAnimation();  // To prevent simulator crash
   MainWindow::instance()->shutdown();
 #if defined(LUA)
@@ -1157,10 +1165,16 @@ void edgeTxClose(uint8_t shutdown)
 #endif
 
 #if defined(LUA)
+  CRASH_CKPT(CKPT_CLOSE_LUA);
   luaClose();
 #endif
 
+  CRASH_CKPT(CKPT_CLOSE_SDDONE);
   sdDone();
+
+  // clean shutdown completed: drop the checkpoint trail so the next
+  // boot does not log a false crash record
+  if (shutdown) CRASH_CKPT(CKPT_NONE);
 
 #if defined(FUNCTION_SWITCHES_RGB_LEDS)
   turnOffRGBLeds();
@@ -1496,12 +1510,15 @@ void edgeTxInit()
 #endif // defined(AUTOUPDATE)
 
     logsInit();
+  }
 
 #if defined(STM32) && !defined(SIMU)
-    // dump any pending USB crash diagnostic to /crash.log
-    crashDumpIfAny();
+  // Dump any pending USB crash diagnostic to /crash.log.
+  // Runs even after an abnormal reboot (UNEXPECTED_SHUTDOWN), which is
+  // precisely when a crash record is most likely waiting.
+  if (!sdMounted()) sdInit();
+  if (sdMounted()) crashDumpIfAny();
 #endif
-  }
 
   luaInitMainState();
 #if defined(COLORLCD) && defined(LUA)

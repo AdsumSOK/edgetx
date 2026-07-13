@@ -146,8 +146,11 @@ extern "C" void crashDumpIfAny(void)
   bool bkp_valid = (RTC->BKP10R == CRASH_BKP_MAGIC);
   uint32_t usb_marker = RTC->BKP18R;
   bool usb_session_open = ((usb_marker & 0xFFFF0000) == USB_MARKER_BASE);
+  // a leftover checkpoint alone means the previous session died (or was
+  // powered off) somewhere on the USB path without a CPU fault: dump it too
+  bool ckpt_pending = (RTC->BKP17R != 0);
 
-  if (!ram_valid && !bkp_valid && !usb_session_open) return;
+  if (!ram_valid && !bkp_valid && !usb_session_open && !ckpt_pending) return;
 
   FIL f;
   if (f_open(&f, "/crash.log", FA_OPEN_ALWAYS | FA_WRITE | FA_OPEN_APPEND) !=

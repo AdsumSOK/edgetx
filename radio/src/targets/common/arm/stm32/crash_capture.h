@@ -44,6 +44,14 @@ enum CrashCheckpoint {
   CKPT_ETX_CLOSE_ENTER  = 11,
   CKPT_ETX_CLOSE_DONE   = 12,
   CKPT_VCP_INIT         = 13,
+  // inside edgeTxClose()
+  CKPT_CLOSE_LOGS       = 20,
+  CKPT_CLOSE_FLUSH      = 21,
+  CKPT_CLOSE_STORAGE    = 22,
+  CKPT_CLOSE_AUDIO_WAIT = 23,
+  CKPT_CLOSE_WINDOW     = 24,
+  CKPT_CLOSE_LUA        = 25,
+  CKPT_CLOSE_SDDONE     = 26,
 };
 
 void crashCheckpoint(uint32_t id);
