@@ -51,17 +51,28 @@ mount_disk() {
   [ -n "$mp" ] && echo "$mp"
 }
 
+_dfu() { # retries a dfu-util download (stale interface, busy device...)
+  local try
+  for try in 1 2 3; do
+    dfu-util -d "$DFU_ID" "$@" >> "$LOGDIR/dfu.log" 2>&1 && return 0
+    log "dfu-util essai $try rate, retry"
+    pkill -x dfu-util 2>/dev/null
+    sleep 5
+  done
+  return 1
+}
+
 flash() { # binfile
   log "flash: $1"
+  # stray dfu-util from an aborted run would hold the interface
+  pgrep -x dfu-util > /dev/null && { pkill -x dfu-util; sleep 2; }
   # 1) fresh power-on nonce (stay in DFU), 2) firmware with :leave -
   # DfuSe jumps to the address of the LAST download, so the firmware
   # must be flashed last for the jump to hit 0x08000000
   head -c4 /dev/urandom > "$LOGDIR/.nonce"
-  dfu-util -d "$DFU_ID" -a 0 -s 0x081E0000 -D "$LOGDIR/.nonce" \
-    >> "$LOGDIR/dfu.log" 2>&1 || return 1
+  _dfu -a 0 -s 0x081E0000 -D "$LOGDIR/.nonce" || return 1
   sleep 1
-  dfu-util -d "$DFU_ID" -a 0 -s 0x08000000:leave -D "$1" \
-    >> "$LOGDIR/dfu.log" 2>&1
+  _dfu -a 0 -s 0x08000000:leave -D "$1"
 }
 
 collect_crashlog() { # mountpoint tag
