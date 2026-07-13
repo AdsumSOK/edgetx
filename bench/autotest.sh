@@ -69,15 +69,14 @@ flash() { # binfile
   log "flash: $1"
   # stray dfu-util from an aborted run would hold the interface
   pgrep -x dfu-util > /dev/null && { pkill -x dfu-util; sleep 2; }
-  # 1) fresh power-on nonce, 2) firmware, 3) zero-length download with
-  # :leave = pure DfuSe jump to the normal boot chain (bootloader ->
-  # app): safe now that Reset_Handler masks stale DFU interrupts
+  # 1) fresh power-on nonce, 2) firmware with :leave (DfuSe jumps to
+  # the address of the last download = 0x08000000, the normal boot
+  # chain): safe now that Reset_Handler masks stale DFU interrupts.
+  # dfu-util 0.9 rejects zero-length downloads, so no pure-jump step.
   head -c4 /dev/urandom > "$LOGDIR/.nonce"
   _dfu -a 0 -s 0x081E0000 -D "$LOGDIR/.nonce" || return 1
   sleep 1
-  _dfu -a 0 -s 0x08000000 -D "$1" || return 1
-  sleep 1
-  _dfu -a 0 -s 0x08000000:leave -D /dev/null
+  _dfu -a 0 -s 0x08000000:leave -D "$1"
 }
 
 collect_crashlog() { # mountpoint tag
