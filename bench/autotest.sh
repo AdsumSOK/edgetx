@@ -74,7 +74,7 @@ collect_crashlog() { # mountpoint tag
 run_once() { # binfile tag
   local bin=$1 tag=$2
 
-  if ! wait_dfu 300; then echo ERROR; return; fi
+  if ! wait_dfu 1800; then echo ERROR; return; fi
   sleep 2
   if ! flash "$bin"; then log "dfu-util a echoue"; echo ERROR; return; fi
 
