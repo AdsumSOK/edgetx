@@ -741,9 +741,16 @@ if(FIRMWARE_FORMAT_UF2)
   )
 endif()
 
+if(VERSION_TAG)
+  set(FIRMWARE_BIN_NAME "edgetx-${FLAVOUR}-${VERSION_TAG}-${GIT_STR}.bin")
+else()
+  set(FIRMWARE_BIN_NAME "edgetx-${FLAVOUR}-${VERSION_PREFIX}${VERSION}${VERSION_SUFFIX}-${GIT_STR}.bin")
+endif()
+
 add_custom_command(
   TARGET firmware POST_BUILD
   COMMAND ${CMAKE_OBJCOPY} -O binary ${OBJCOPY_ARGS} firmware.elf firmware.bin
+  COMMAND ${CMAKE_COMMAND} -E copy firmware.bin ${FIRMWARE_BIN_NAME}
   WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
   )
 
