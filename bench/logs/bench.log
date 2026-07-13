@@ -98,3 +98,12 @@ ERROR
 [2026-07-13 18:24:54] phase 2: candidat c5-isr-in-ram-noprefetch
 [2026-07-13 18:24:56] flash: candidates/c5-isr-in-ram-noprefetch.bin
 [18:30:28] verdicts c2/c4/c5 invalides (gel du saut post-DFU, pas des crashs candidats)
+[2026-07-13 18:34:00] ===== bench start =====
+[2026-07-13 18:34:00] phase 1 sautee: crash du temoin deja prouve, direct aux candidats
+[2026-07-13 18:34:00] phase 2: candidat c2-isr-in-ram
+[2026-07-13 18:34:02] flash: candidates/c2-isr-in-ram.bin
+[2026-07-13 18:34:28] ===== bench start =====
+[2026-07-13 18:34:28] phase 1 sautee: crash du temoin deja prouve, direct aux candidats
+[2026-07-13 18:34:28] phase 2: candidat c5-isr-in-ram-noprefetch
+[2026-07-13 18:34:30] flash: candidates/c5-isr-in-ram-noprefetch.bin
+[2026-07-13 18:34:30] dfu-util essai 1 rate, reset USB + retry

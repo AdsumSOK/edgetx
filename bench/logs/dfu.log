@@ -796,3 +796,115 @@ Downloading to address = 0x08000000, size = 1597932
 Download done.
 File downloaded successfully
 Transitioning to dfuMANIFEST state
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: state = dfuERROR, status = 10
+dfuERROR, clearing status
+Determining device status: state = dfuIDLE, status = 0
+dfuIDLE, continuing
+DFU mode device DFU version 011a
+Device returned transfer size 2048
+DfuSe interface name: "Internal Flash  "
+Downloading to address = 0x081e0000, size = 4
+Download	[                         ]   0%            0 bytesDownload	[                         ]   0%            0 bytesDownload	[=========================] 100%            4 bytes
+Download done.
+File downloaded successfully
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: Invalid DFU suffix signature
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: state = dfuIDLE, status = 0
+dfuIDLE, continuing
+DFU mode device DFU version 011a
+Device returned transfer size 2048
+DfuSe interface name: "Internal Flash  "
+Downloading to address = 0x08000000, size = 1597932
+Download	[                         ]   0%            0 bytesDownload	[                         ]   0%            0 bytesDownload	[                         ]   0%         8192 bytesDownload	[                         ]   1%        16384 bytesDownload	[                         ]   1%        24576 bytesDownload	[                         ]   2%        32768 bytesDownload	[                         ]   2%        38912 bytesDownload	[                         ]   3%        49152 bytesDownload	[                         ]   3%        55296 bytesDownload	[=                        ]   4%        65536 bytesDownload	[=                        ]   4%        73728 bytesDownload	[=                        ]   5%        83968 bytesDownload	[=                        ]   5%        92160 bytesDownload	[=                        ]   6%       102400 bytesDownload	[=                        ]   7%       112640 bytesDownload	[=                        ]   7%       120832 bytesDownload	[==                       ]   8%       129024 bytesDownload	[==                       ]   8%       131072 bytesDownload	[==                       ]   8%       139264 bytesdfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: state = dfuDNBUSY, status = 0
+DFU mode device DFU version 011a
+Device returned transfer size 2048
+DfuSe interface name: "Internal Flash  "
+Downloading to address = 0x081e0000, size = 4
+Download	[                         ]   0%            0 bytesdfu-util: dfuse_download: libusb_control_transfer returned -9
+reset /dev/bus/usb/001/023
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: File too short for DFU suffix
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: state = dfuDNLOAD-IDLE, status = 0
+aborting previous incomplete transfer
+Determining device status: state = dfuIDLE, status = 0
+dfuIDLE, continuing
+DFU mode device DFU version 011a
+Device returned transfer size 2048
+DfuSe interface name: "Internal Flash  "
+Downloading to address = 0x081e0000, size = 4
+Download	[                         ]   0%            0 bytesDownload	[                         ]   0%            0 bytesDownload	[=========================] 100%            4 bytes
+Download done.
+File downloaded successfully
+dfu-util 0.9
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2016 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: Invalid DFU suffix signature
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: state = dfuIDLE, status = 0
+dfuIDLE, continuing
+DFU mode device DFU version 011a
+Device returned transfer size 2048
+DfuSe interface name: "Internal Flash  "
+Downloading to address = 0x08000000, size = 1598064
+Download	[                         ]   0%            0 bytesDownload	[                         ]   0%         4096 bytesDownload	[                         ]   0%        12288 bytesDownload	[                         ]   1%        20480 bytesDownload	[                         ]   1%        28672 bytesDownload	[                         ]   2%        34816 bytesDownload	[                         ]   2%        45056 bytesDownload	[                         ]   3%        51200 bytesDownload	[                         ]   3%        61440 bytesDownload	[=                        ]   4%        65536 bytesDownload	[=                        ]   4%        69632 bytesDownload	[=                        ]   4%        79872 bytesDownload	[=                        ]   5%        88064 bytesDownload	[=                        ]   6%        98304 bytesDownload	[=                        ]   6%       108544 bytesDownload	[=                        ]   7%       116736 bytesDownload	[=                        ]   7%       126976 bytesDownload	[==                       ]   8%       129024 bytesDownload	[==                       ]   8%       131072 bytesDownload	[==                       ]   8%       137216 bytesDownload	[==                       ]   9%       145408 bytesDownload	[==                       ]   9%       155648 bytesDownload	[==                       ]  10%       165888 bytesDownload	[==                       ]  10%       174080 bytesDownload	[==                       ]  11%       184320 bytesDownload	[===                      ]  12%       192512 bytesDownload	[===                      ]  12%       194560 bytesDownload	[===                      ]  12%       202752 bytesDownload	[===                      ]  13%       212992 bytesDownload	[===                      ]  13%       223232 bytesDownload	[===                      ]  14%       231424 bytesDownload	[===                      ]  15%       241664 bytesDownload	[===                      ]  15%       251904 bytes
