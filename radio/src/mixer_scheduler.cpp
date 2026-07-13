@@ -27,6 +27,10 @@
 #include "dataconstants.h"
 #include <string.h>
 
+#if defined(STM32) && !defined(SIMU)
+#include "crash_capture.h"
+#endif
+
 bool mixerSchedulerWaitForTrigger(uint8_t timeoutMs)
 {
 #if !defined(SIMU)
@@ -110,6 +114,9 @@ uint16_t mixerSchedulerGetPeriod(uint8_t moduleIdx)
 
 void mixerSchedulerISRTrigger()
 {
+#if defined(STM32) && !defined(SIMU)
+  crashIsrPrioCheck(1);
+#endif
   BaseType_t xHigherPriorityTaskWoken = pdFALSE;
 
   /* At this point xTaskToNotify should not be NULL as

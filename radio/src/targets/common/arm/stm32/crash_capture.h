@@ -57,6 +57,12 @@ enum CrashCheckpoint {
 void crashCheckpoint(uint32_t id);
 void crashUsbIsrTick(void);
 
+// Records (in backup registers) any call made from an ISR whose NVIC
+// priority is numerically below configMAX_SYSCALL_INTERRUPT_PRIORITY (5),
+// i.e. a context where FreeRTOS *FromISR APIs are illegal.
+// site: 0 = async_call_isr (telemetry), 1 = mixer scheduler trigger.
+void crashIsrPrioCheck(uint32_t site);
+
 // fault_type: exception vector number (3 = HardFault, ...)
 // stacked_frame: r0,r1,r2,r3,r12,lr,pc,xpsr as pushed by the core (or NULL)
 void crashCaptureFault(uint32_t fault_type, const uint32_t* stacked_frame);

@@ -40,6 +40,7 @@ extern "C" void crashCheckpoint(uint32_t id) {}
 extern "C" void crashUsbIsrTick(void) {}
 extern "C" void crashCaptureFault(uint32_t, const uint32_t*) {}
 extern "C" void crashDumpIfAny(void) {}
+extern "C" void crashIsrPrioCheck(uint32_t) {}
 #else
 
 // Fault record kept in normal SRAM: not part of .bss/.data, so it
@@ -117,6 +118,20 @@ extern "C" void crashCheckpoint(uint32_t id)
   } else if (id == CKPT_USB_STOP) {
     RTC->BKP18R = 0;
   }
+}
+
+extern "C" void crashIsrPrioCheck(uint32_t site)
+{
+  uint32_t ipsr = __get_IPSR() & 0x1FF;
+  if (ipsr < 16) return;  // thread mode or system exception
+  uint32_t irqn = ipsr - 16;
+  uint32_t prio = NVIC_GetPriority((IRQn_Type)irqn);
+  if (prio >= 5) return;  // legal caller
+
+  // BKP8R/BKP9R: [31:8] hit count, [7:0] last offending IRQ number
+  volatile uint32_t* reg = (site == 0) ? &RTC->BKP8R : &RTC->BKP9R;
+  uint32_t cnt = ((*reg >> 8) + 1) & 0xFFFFFF;
+  *reg = (cnt << 8) | (irqn & 0xFF);
 }
 
 extern "C" void crashUsbIsrTick(void)
@@ -270,6 +285,17 @@ extern "C" void crashDumpIfAny(void)
            (unsigned long)RTC->BKP17R);
   _append_line(&f, buf);
 
+  if (RTC->BKP8R != 0 || RTC->BKP9R != 0) {
+    snprintf(buf, sizeof(buf),
+             "ILLEGAL FromISR: telemetry cnt=%lu irq=%lu / "
+             "mixer cnt=%lu irq=%lu\n",
+             (unsigned long)(RTC->BKP8R >> 8),
+             (unsigned long)(RTC->BKP8R & 0xFF),
+             (unsigned long)(RTC->BKP9R >> 8),
+             (unsigned long)(RTC->BKP9R & 0xFF));
+    _append_line(&f, buf);
+  }
+
   if (usb_session_open) {
     snprintf(buf, sizeof(buf),
              "usb session was open (not cleanly stopped), isr_count=%lu\n",
@@ -283,6 +309,8 @@ extern "C" void crashDumpIfAny(void)
   // clear records
   _crash_data.magic = 0;
   PWR->CR |= PWR_CR_DBP;
+  RTC->BKP8R = 0;
+  RTC->BKP9R = 0;
   RTC->BKP10R = 0;
   RTC->BKP17R = 0;
   RTC->BKP18R = 0;
