@@ -59,7 +59,11 @@ void SystemClock_Config(void)
   LL_FLASH_SetLatency(LL_FLASH_LATENCY_5);
 
   /* Setup pre-fetch + caches */
-  LL_FLASH_EnablePrefetch();
+  /* DIAG: prefetch disabled - all 3 captured USB crashes are corrupted
+     instruction fetches from flash bank 2 (valid opcodes raising
+     UNDEFINSTR/NOCP inside ISRs); testing whether the flash prefetch
+     queue is the corruption vector on marginal units */
+  // LL_FLASH_EnablePrefetch();
   LL_FLASH_EnableInstCache();
   LL_FLASH_EnableDataCache();
 

@@ -226,6 +226,9 @@ extern "C" void crashDumpIfAny(void)
   snprintf(buf, sizeof(buf), "reset cause: %lu (1=WDG 2=SW)\n",
            (unsigned long)abnormalRebootGetCause());
   _append_line(&f, buf);
+  snprintf(buf, sizeof(buf), "flash_acr: %08lX\n",
+           (unsigned long)FLASH->ACR);
+  _append_line(&f, buf);
 
   if (ram_valid) {
     const CrashData* cd = &_crash_data;
