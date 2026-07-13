@@ -53,7 +53,43 @@ struct CrashData {
   uint32_t checkpoint;
   uint32_t checkpoint_seq;
   uint32_t usb_isr_count;
+  // main (interrupt) stack diagnostics
+  uint32_t msp;
+  uint32_t stack_low;   // lowest painted address found overwritten
+  uint32_t cpacr;
+  uint32_t fpccr;
+  uint32_t control;
 };
+
+#define STACK_PAINT_PATTERN 0xA5A5A5A5
+
+// Provided by the linker script (stm32f429_sdram only); weak so that
+// other F4 targets still link - painting is skipped there.
+extern "C" uint32_t _stack_paint_start[] __attribute__((weak));
+extern "C" uint32_t _estack[];
+
+static void _stack_paint(void)
+{
+  uint32_t* from = _stack_paint_start;
+  if (!from) return;
+  // leave the top 2 words alone: _reboot_cmd lives at _estack - 4
+  uint32_t* to = _estack - 2;
+
+  uint32_t primask = __get_PRIMASK();
+  __disable_irq();
+  // with interrupts masked the main stack is idle (we run on a task stack)
+  for (uint32_t* p = from; p < to; ++p) *p = STACK_PAINT_PATTERN;
+  __set_PRIMASK(primask);
+}
+
+static uint32_t _stack_lowest_used(void)
+{
+  uint32_t* p = _stack_paint_start;
+  if (!p) return 0;
+  uint32_t* to = _estack - 2;
+  while (p < to && *p == STACK_PAINT_PATTERN) ++p;
+  return (uint32_t)p;
+}
 
 __attribute__((section(".ram"), used))
 static CrashData _crash_data;
@@ -118,6 +154,11 @@ extern "C" void crashCaptureFault(uint32_t fault_type,
   cd->bfar  = SCB->BFAR;
   cd->mmfar = SCB->MMFAR;
   cd->usb_isr_count = _usb_isr_count;
+  cd->msp = __get_MSP();
+  cd->stack_low = _stack_lowest_used();
+  cd->cpacr = SCB->CPACR;
+  cd->fpccr = FPU->FPCCR;
+  cd->control = __get_CONTROL();
   cd->magic = CRASH_RAM_MAGIC;
 
   // Make sure backup domain writes are allowed (cheap, idempotent)
@@ -130,7 +171,7 @@ extern "C" void crashCaptureFault(uint32_t fault_type,
   RTC->BKP13R = cd->lr;
   RTC->BKP14R = cd->cfsr;
   RTC->BKP15R = cd->hfsr;
-  RTC->BKP16R = cd->bfar;
+  RTC->BKP16R = cd->stack_low;  // more useful than BFAR for this hunt
   RTC->BKP19R = cd->xpsr;
 }
 
@@ -150,12 +191,17 @@ extern "C" void crashDumpIfAny(void)
   // powered off) somewhere on the USB path without a CPU fault: dump it too
   bool ckpt_pending = (RTC->BKP17R != 0);
 
-  if (!ram_valid && !bkp_valid && !usb_session_open && !ckpt_pending) return;
+  if (!ram_valid && !bkp_valid && !usb_session_open && !ckpt_pending) {
+    _stack_paint();
+    return;
+  }
 
   FIL f;
   if (f_open(&f, "/crash.log", FA_OPEN_ALWAYS | FA_WRITE | FA_OPEN_APPEND) !=
-      FR_OK)
+      FR_OK) {
+    _stack_paint();
     return;  // keep the record, retry next boot
+  }
 
   char buf[120];
 
@@ -191,6 +237,17 @@ extern "C" void crashDumpIfAny(void)
              (unsigned long)cd->checkpoint_seq,
              (unsigned long)cd->usb_isr_count);
     _append_line(&f, buf);
+    snprintf(buf, sizeof(buf),
+             "[ram] msp=%08lX stack_low=%08lX (paint %08lX..%08lX)\n",
+             (unsigned long)cd->msp, (unsigned long)cd->stack_low,
+             (unsigned long)(uintptr_t)_stack_paint_start,
+             (unsigned long)(uintptr_t)(_estack - 2));
+    _append_line(&f, buf);
+    snprintf(buf, sizeof(buf),
+             "[ram] cpacr=%08lX fpccr=%08lX control=%08lX\n",
+             (unsigned long)cd->cpacr, (unsigned long)cd->fpccr,
+             (unsigned long)cd->control);
+    _append_line(&f, buf);
   }
 
   if (bkp_valid) {
@@ -202,7 +259,8 @@ extern "C" void crashDumpIfAny(void)
              (unsigned long)RTC->BKP12R, (unsigned long)RTC->BKP13R,
              (unsigned long)RTC->BKP19R);
     _append_line(&f, buf);
-    snprintf(buf, sizeof(buf), "[bkp] cfsr=%08lX hfsr=%08lX bfar=%08lX\n",
+    snprintf(buf, sizeof(buf),
+             "[bkp] cfsr=%08lX hfsr=%08lX stack_low=%08lX\n",
              (unsigned long)RTC->BKP14R, (unsigned long)RTC->BKP15R,
              (unsigned long)RTC->BKP16R);
     _append_line(&f, buf);
@@ -228,6 +286,9 @@ extern "C" void crashDumpIfAny(void)
   RTC->BKP10R = 0;
   RTC->BKP17R = 0;
   RTC->BKP18R = 0;
+
+  // arm the stack watermark for this session
+  _stack_paint();
 }
 
 #endif // STM32F4

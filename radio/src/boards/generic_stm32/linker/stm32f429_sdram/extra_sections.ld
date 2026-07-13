@@ -5,6 +5,9 @@ INCLUDE section_ccm.ld
 .stack(NOLOAD) :
 {
   . = ALIGN(4);
+  /* lowest address the main stack may reach before trampling CCM data:
+     used by the crash diagnostic to paint/scan the stack region */
+  _stack_paint_start = .;
   . = . + MAIN_STACK_SIZE;
   . = ALIGN(4);
 } > CCM
