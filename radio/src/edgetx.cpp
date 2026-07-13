@@ -39,6 +39,7 @@
 #if defined(STM32) && !defined(SIMU)
 #include "crash_capture.h"
 #define CRASH_CKPT(x) crashCheckpoint(x)
+extern "C" void diag_flog(uint32_t code);
 #else
 #define CRASH_CKPT(x)
 #endif
@@ -1474,7 +1475,6 @@ void edgeTxInit()
   // test bench: latch power only for a fresh bench nonce (or to resume
   // after a mid-session crash); otherwise drop power -> DFU
   {
-    extern "C" void diag_flog(uint32_t code);
     diag_flog(0x14);
     if (benchShouldPowerOn()) {
       diag_flog(0x15);
