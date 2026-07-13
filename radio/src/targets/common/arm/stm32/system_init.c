@@ -56,6 +56,18 @@ BOOTSTRAP void disable_all_irqs(void)
     NVIC->ICPR[i] = 0xFFFFFFFF;
   }
   __enable_irq();
+
+#if !defined(SIMU)
+  // DIAG test bench: arm the independent watchdog from the very start
+  // (~30s @ LSI/256) so that ANY hang - bootloader included - ends in
+  // a reset instead of an unrecoverable limbo. The firmware reconfig-
+  // ures and refreshes it once running.
+  IWDG->KR = 0xCCCC;   // start
+  IWDG->KR = 0x5555;   // unlock config
+  IWDG->PR = 6;        // LSI / 256
+  IWDG->RLR = 0xFFF;   // max reload
+  IWDG->KR = 0xAAAA;   // refresh
+#endif
 }
 
 NAKED BOOTSTRAP void Reset_Handler()

@@ -50,6 +50,19 @@
   */
 void SystemClock_Config(void)
 {
+  /* Entered from the ROM DFU "leave" jump, the PLL may be configured
+     and running: fall back to HSI and stop the PLL first, otherwise
+     the reconfiguration below is ignored and the ready-loops hang */
+  LL_RCC_HSI_Enable();
+  while (LL_RCC_HSI_IsReady() != 1) {
+  }
+  LL_RCC_SetSysClkSource(LL_RCC_SYS_CLKSOURCE_HSI);
+  while (LL_RCC_GetSysClkSource() != LL_RCC_SYS_CLKSOURCE_STATUS_HSI) {
+  }
+  LL_RCC_PLL_Disable();
+  while (LL_RCC_PLL_IsReady() != 0) {
+  }
+
   /* Enable HSE oscillator */
   LL_RCC_HSE_Enable();
   while (LL_RCC_HSE_IsReady() != 1) {
