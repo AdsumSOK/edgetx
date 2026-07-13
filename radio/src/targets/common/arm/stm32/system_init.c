@@ -44,6 +44,37 @@
 // Linker script symbols
 extern uint32_t _sisr_vector;
 
+// DIAG flight recorder: append a progress word to a spare flash
+// sector; readable over DFU upload even when the radio never boots.
+// Stateless (callable before .bss init), flash-resident (BOOTSTRAP).
+#if defined(STM32F4)
+#define DIAG_FLOG_BASE 0x081C0000UL
+#define DIAG_FLOG_END  0x081E0000UL
+
+BOOTSTRAP void diag_flog(uint32_t code)
+{
+  volatile uint32_t* p = (volatile uint32_t*)DIAG_FLOG_BASE;
+  while ((uint32_t)p < DIAG_FLOG_END && *p != 0xFFFFFFFFUL) p++;
+  if ((uint32_t)p >= DIAG_FLOG_END) return;
+
+  if (FLASH->CR & FLASH_CR_LOCK) {
+    FLASH->KEYR = 0x45670123UL;
+    FLASH->KEYR = 0xCDEF89ABUL;
+  }
+  while (FLASH->SR & FLASH_SR_BSY);
+  FLASH->SR = FLASH_SR_PGSERR | FLASH_SR_PGPERR | FLASH_SR_PGAERR |
+              FLASH_SR_WRPERR | FLASH_SR_EOP;
+  MODIFY_REG(FLASH->CR, FLASH_CR_PSIZE, FLASH_CR_PSIZE_1);
+  FLASH->CR |= FLASH_CR_PG;
+  *p = 0xB0070000UL | (code & 0xFFFFUL);
+  while (FLASH->SR & FLASH_SR_BSY);
+  FLASH->CR &= ~FLASH_CR_PG;
+  FLASH->CR |= FLASH_CR_LOCK;
+}
+#else
+BOOTSTRAP void diag_flog(uint32_t code) { (void)code; }
+#endif
+
 // Quiesce everything the ROM DFU (or any previous context) may have
 // left armed, then re-allow interrupts: with every NVIC source
 // disabled and cleared, nothing can fire until drivers re-enable
@@ -84,9 +115,16 @@ NAKED BOOTSTRAP void Reset_Handler()
   );
 
 #if defined(BOOT)
+  // flight recorder stages 0x2x = bootloader reset path
   asm inline (
+    "movs r0, #0x21 \n"
+    "bl diag_flog   \n"
     "bl SystemInit \n"
+    "movs r0, #0x22 \n"
+    "bl diag_flog   \n"
     "bl SystemClock_Config \n"
+    "movs r0, #0x23 \n"
+    "bl diag_flog   \n"
   );
 
 #if defined(USE_CACHE)
@@ -178,6 +216,15 @@ NAKED BOOTSTRAP void Reset_Handler()
     "bl __libc_init_array \n"
     // Update global clock speed variable
     "bl SystemCoreClockUpdate \n"
+  );
+  // flight recorder: 0x2F bootloader / 0x1F app about to enter main
+  asm inline (
+#if defined(BOOT)
+    "movs r0, #0x2F \n"
+#else
+    "movs r0, #0x1F \n"
+#endif
+    "bl diag_flog   \n"
     // Call the application's entry point
     "bl main \n"
     "bx lr   \n"

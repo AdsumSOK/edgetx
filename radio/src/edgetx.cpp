@@ -1473,11 +1473,17 @@ void edgeTxInit()
 #if defined(DIAG_AUTOTEST) && !defined(SIMU)
   // test bench: latch power only for a fresh bench nonce (or to resume
   // after a mid-session crash); otherwise drop power -> DFU
-  if (benchShouldPowerOn()) {
-    pwrOn();
-  } else {
-    boardOff();
-    NVIC_SystemReset();
+  {
+    extern "C" void diag_flog(uint32_t code);
+    diag_flog(0x14);
+    if (benchShouldPowerOn()) {
+      diag_flog(0x15);
+      pwrOn();
+    } else {
+      diag_flog(0x16);
+      boardOff();
+      NVIC_SystemReset();
+    }
   }
 #elif defined(STARTUP_ANIMATION)
   if (WAS_RESET_BY_WATCHDOG_OR_SOFTWARE()) {

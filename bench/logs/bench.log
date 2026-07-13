@@ -80,3 +80,21 @@ ERROR
 [2026-07-13 16:59:51] c1-noprefetch: ERROR (passes=0 crashes=0 errors=0)
 [2026-07-13 17:40:39] c1-noprefetch: ERROR (passes=0 crashes=0 errors=1)
 [2026-07-13 17:45:21] VERDICT MANUEL: c1-noprefetch CRASH apres ~55s de stress (test manuel)
+[2026-07-13 18:12:08] ===== bench start =====
+[2026-07-13 18:12:08] phase 1 sautee: crash du temoin deja prouve, direct aux candidats
+[2026-07-13 18:12:08] phase 2: candidat c2-isr-in-ram
+[2026-07-13 18:12:10] flash: candidates/c2-isr-in-ram.bin
+[2026-07-13 18:18:29] pas de stockage USB apres 180s, attente DFU (max 32 min)
+[2026-07-13 18:18:29] c2-isr-in-ram: CRASH (passes=0 crashes=0 errors=0)
+[2026-07-13 18:18:29] c2-isr-in-ram: elimine
+[2026-07-13 18:18:29] phase 2: candidat c4-noprefetch-noicache
+[2026-07-13 18:18:31] flash: candidates/c4-noprefetch-noicache.bin
+[2026-07-13 18:24:49] pas de stockage USB apres 180s, attente DFU (max 32 min)
+[2026-07-13 18:24:49] c4-noprefetch-noicache: CRASH (passes=0 crashes=0 errors=0)
+[2026-07-13 18:24:49] c4-noprefetch-noicache: elimine
+[2026-07-13 18:24:49] VERDICT: aucun candidat n'a passe
+[2026-07-13 18:24:54] ===== bench start =====
+[2026-07-13 18:24:54] phase 1 sautee: crash du temoin deja prouve, direct aux candidats
+[2026-07-13 18:24:54] phase 2: candidat c5-isr-in-ram-noprefetch
+[2026-07-13 18:24:56] flash: candidates/c5-isr-in-ram-noprefetch.bin
+[18:30:28] verdicts c2/c4/c5 invalides (gel du saut post-DFU, pas des crashs candidats)

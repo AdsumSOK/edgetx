@@ -99,7 +99,23 @@ run_once() { # binfile tag
     # no mass storage: boot crash-loop or stuck main loop; the
     # harness (streak breaker / ISR power-off) brings DFU back
     log "pas de stockage USB apres 180s, attente DFU (max 32 min)"
-    if wait_dfu 1920; then echo CRASH; else echo ERROR; fi
+    if wait_dfu 1920; then
+      # read the flight recorder over DFU: where did the boot stop?
+      sleep 2
+      local flog="$LOGDIR/flog-$tag.bin"
+      rm -f "$flog"
+      dfu-util -d "$DFU_ID" -a 0 -s 0x081C0000:2048 -U "$flog" \
+        >> "$LOGDIR/dfu.log" 2>&1
+      if [ -s "$flog" ]; then
+        local trail
+        trail=$(hexdump -v -e '1/4 "%08x\n"' "$flog" | grep -i "^b007" \
+                | tail -12 | sed 's/^b007//' | tr '\n' ' ')
+        log "boite noire ($tag): ...$trail"
+      fi
+      echo CRASH
+    else
+      echo ERROR
+    fi
     return
   fi
 

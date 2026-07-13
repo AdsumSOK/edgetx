@@ -67,8 +67,11 @@ __weak bool boardBLStartCondition() { return false; }
 __weak void boardBLPreJump() {}
 __weak void boardBLInit() {}
 
+extern "C" void diag_flog(uint32_t code);
+
 void bootloaderInitApp()
 {
+  diag_flog(0x24);
   boardBLEarlyInit();
 
 #if defined(DEBUG_SEGGER_RTT)
@@ -88,9 +91,10 @@ void bootloaderInitApp()
       delay_ms(10);
     }
 
-    start_firmware = !boardBLStartCondition(); 
+    start_firmware = !boardBLStartCondition();
     if (start_firmware) {
       // Start main application
+      diag_flog(0x25);
       boardBLPreJump();
       jumpTo(APP_START_ADDRESS);
     }
