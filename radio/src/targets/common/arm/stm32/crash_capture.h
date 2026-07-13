@@ -23,6 +23,12 @@
 
 #include <stdint.h>
 
+// Autonomous USB test-bench mode: power on without the power button,
+// auto-select USB mass storage, auto power-off after the test window
+// (drops back to DFU when USB is plugged, so the bench can reflash).
+#define DIAG_AUTOTEST 1
+#define DIAG_AUTOTEST_OFF_MS (25 * 60 * 1000)
+
 #ifdef __cplusplus
 extern "C" {
 #endif

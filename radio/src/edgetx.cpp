@@ -1465,7 +1465,10 @@ void edgeTxInit()
   currentBacklightBright = requiredBacklightBright = g_eeGeneral.getBrightness();
   BACKLIGHT_ENABLE(); // we start the backlight during the startup animation
 
-#if defined(STARTUP_ANIMATION)
+#if defined(DIAG_AUTOTEST) && !defined(SIMU)
+  // test bench: always latch power, never wait for the power button
+  pwrOn();
+#elif defined(STARTUP_ANIMATION)
   if (WAS_RESET_BY_WATCHDOG_OR_SOFTWARE()) {
     pwrOn();
   }
@@ -1541,6 +1544,11 @@ void edgeTxInit()
   }
 #else
   storageReadAll();
+#endif
+
+#if defined(DIAG_AUTOTEST) && !defined(SIMU)
+  // test bench: go straight to mass storage when USB is plugged
+  g_eeGeneral.USBMode = USB_MASS_STORAGE_MODE;
 #endif
 
   initSerialPorts();

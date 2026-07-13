@@ -151,6 +151,14 @@ void handleUsbConnection()
 {
 #if defined(STM32) && !defined(SIMU)
 
+#if defined(DIAG_AUTOTEST)
+  // test bench: power off after the test window; with USB still
+  // plugged the radio drops to DFU where the bench can reflash it
+  if (get_tmr10ms() > (DIAG_AUTOTEST_OFF_MS / 10)) {
+    boardOff();
+  }
+#endif
+
   static bool _pluggedUsb = false;
 
   if (_pluggedUsb && !usbPlugged()) {
