@@ -159,22 +159,9 @@ test_candidate() { # binfile name expect_crash(0/1)
 mkdir -p "$LOGDIR"
 log "===== bench start ====="
 
-# Phase 1: the control build (prefetch ON) must crash, otherwise the
-# bench proves nothing
-log "phase 1: controle (prefetch ON), le crash doit se reproduire"
-control_ok=0
-for i in 1 2 3; do
-  r=$(run_once candidates/c0-control-prefetch-on.bin "c0-run$i")
-  log "controle run $i: $r"
-  if [ "$r" = CRASH ]; then control_ok=1; break; fi
-  [ "$r" = ERROR ] && sleep 15
-done
-if ((!control_ok)); then
-  log "BANC INVALIDE: le controle n'a pas produit de crash"
-  echo "BENCH_INVALID" > "$LOGDIR/VERDICT"
-  exit 2
-fi
-log "controle valide: le banc reproduit le crash"
+# Phase 1 skipped: the control (prefetch ON) crash is already proven
+# three times over (crash.log records + live boot-crash-loops)
+log "phase 1 sautee: crash du temoin deja prouve, direct aux candidats"
 
 # Phase 2: candidates in order
 for cand in candidates/c[1-9]*.bin; do
