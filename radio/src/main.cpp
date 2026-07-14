@@ -173,14 +173,19 @@ void handleUsbConnection()
     if (getSelectedUsbMode() != USB_UNSELECTED_MODE) {
       if (getSelectedUsbMode() == USB_MASS_STORAGE_MODE) {
         edgeTxClose(false);
-#if defined(COLORLCD)
-        usbConnectedWindow = new UsbSDConnected();
-#endif
       }
 #if defined(USB_SERIAL)
       else if (getSelectedUsbMode() == USB_SERIAL_MODE) {
         serialInit(SP_VCP, serialGetMode(SP_VCP));
       }
+#endif
+
+#if defined(COLORLCD)
+      // Static USB screen for every mode, rendered now: the UI
+      // freezes as soon as the USB session starts (PA12/bank 2
+      // errata, EdgeTX#5899) and will not draw anything anymore
+      usbConnectedWindow = new UsbSDConnected();
+      lv_refr_now(nullptr);
 #endif
 
       usbStart();
@@ -191,12 +196,15 @@ void handleUsbConnection()
   if (usbStarted() && !usbPlugged()) {
     usbStop();
     TRACE("USB stopped");
-    if (getSelectedUsbMode() == USB_MASS_STORAGE_MODE) {
-      edgeTxResume();
 #if defined(COLORLCD)
+    if (usbConnectedWindow) {
       usbConnectedWindow->deleteLater();
       usbConnectedWindow = nullptr;
-#else
+    }
+#endif
+    if (getSelectedUsbMode() == USB_MASS_STORAGE_MODE) {
+      edgeTxResume();
+#if !defined(COLORLCD)
       pushEvent(EVT_ENTRY);
 #endif
     } else if (getSelectedUsbMode() == USB_SERIAL_MODE) {
@@ -506,6 +514,16 @@ void perMain()
 
   checkBacklight();
 
+#if defined(COLORLCD)
+  // Freeze the whole UI while a USB session is active: on TX16S all
+  // UI code/rodata lives in flash bank 2, which must not be accessed
+  // during USB traffic (PA12 errata, EdgeTX#5899). The static USB
+  // screen was rendered before usbStart().
+  if (usbPlugged() && getSelectedUsbMode() != USB_UNSELECTED_MODE) {
+    return;
+  }
+#endif
+
 #if defined(USE_HATS_AS_KEYS)
   checkHatsAsKeys();
 #endif
@@ -538,18 +556,15 @@ void perMain()
 #endif
   }
 
+#if !defined(COLORLCD)
   if (usbPlugged() && getSelectedUsbMode() == USB_MASS_STORAGE_MODE) {
-#if defined(COLORLCD)
-    LvglWrapper::instance()->run();
-    usbConnectedWindow->checkEvents();
-#else
     // disable access to menus
     lcdClear();
     menuMainView(0);
     lcdRefresh();
-#endif
     return;
   }
+#endif
 
 #if defined(MULTIMODULE)
   checkFailsafeMulti();
