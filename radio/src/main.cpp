@@ -143,6 +143,8 @@ void closeUsbMenu()
 static UsbSDConnected* usbConnectedWindow = nullptr;
 #endif
 
+void usbSessionCleanup();
+
 void handleUsbConnection()
 {
 #if defined(STM32) && !defined(SIMU)
@@ -194,27 +196,45 @@ void handleUsbConnection()
   }
 
   if (usbStarted() && !usbPlugged()) {
-    usbStop();
-    TRACE("USB stopped");
-#if defined(COLORLCD)
-    if (usbConnectedWindow) {
-      usbConnectedWindow->deleteLater();
-      usbConnectedWindow = nullptr;
-    }
-#endif
-    if (getSelectedUsbMode() == USB_MASS_STORAGE_MODE) {
-      edgeTxResume();
-#if !defined(COLORLCD)
-      pushEvent(EVT_ENTRY);
-#endif
-    } else if (getSelectedUsbMode() == USB_SERIAL_MODE) {
-      serialStop(SP_VCP);
-    }
-    TRACE("reset selected USB mode");
-    setSelectedUsbMode(USB_UNSELECTED_MODE);
+    usbSessionCleanup();
   }
 #endif  // defined(STM32) && !defined(SIMU)
 }
+
+#if defined(STM32) && !defined(SIMU)
+// Tear a running USB session down (same cleanup as a physical
+// unplug). Also used by the shutdown path: the shutdown UI lives in
+// flash bank 2 and may only run once USB traffic has stopped (PA12
+// errata, EdgeTX#5899).
+void usbSessionCleanup()
+{
+  usbStop();
+  TRACE("USB stopped");
+#if defined(COLORLCD)
+  if (usbConnectedWindow) {
+    usbConnectedWindow->deleteLater();
+    usbConnectedWindow = nullptr;
+  }
+#endif
+  if (getSelectedUsbMode() == USB_MASS_STORAGE_MODE) {
+    edgeTxResume();
+#if !defined(COLORLCD)
+    pushEvent(EVT_ENTRY);
+#endif
+  } else if (getSelectedUsbMode() == USB_SERIAL_MODE) {
+    serialStop(SP_VCP);
+  }
+  TRACE("reset selected USB mode");
+  setSelectedUsbMode(USB_UNSELECTED_MODE);
+}
+
+void usbSessionForceStop()
+{
+  if (usbStarted() && getSelectedUsbMode() != USB_UNSELECTED_MODE) {
+    usbSessionCleanup();
+  }
+}
+#endif  // defined(STM32) && !defined(SIMU)
 
 void checkSpeakerVolume()
 {
